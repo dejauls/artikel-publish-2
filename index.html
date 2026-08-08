@@ -1,0 +1,1045 @@
+<!-- TEST DARI VSCODE -->
+
+<!DOCTYPE html>
+<html lang="en" class="bg-black">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="{{ article.author }}">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="{{ article.meta_description }}">
+    <meta name="keywords" content="{{ article.meta_keywords }}">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="{{ article.meta_description }}">
+    <meta property="og:image" content="{{ article.image }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="{{ article.meta_description }}">
+    <meta name="twitter:image" content="{{ article.image }}">
+    <meta property="article:tag" name="article:tag" content="{{ article.tag1 }}" />
+    <meta property="article:tag" name="article:tag" content="{{ article.tag2 }}" />
+    <meta property="article:tag" name="article:tag" content="{{ article.tag3 }}" />
+    <meta property="article:tag" name="article:tag" content="{{ article.tag4 }}" />
+
+    <link rel="icon" href="/static/img/logobw.webp" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Roboto&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.css" />
+    <title>{{ article.meta_title }}</title>
+    <link rel="stylesheet" href="/static/output.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+
+<body class="bg-zinc-800 overflow-x-hidden">
+    <div id="wrapper">
+        <section class="relative w-screen">
+            <div
+                class="absolute top-0 left-0 w-full h-0 bg-gradient-to-t from-gray-800 via-gray-800/80 to-gray-800/80 z-50">
+                <nav
+                    class="fixed z-50 bg-gradient-to-b from-black to-gray-800/60 md:static flex px-5 pt-5 pb-2 md:py-8 md:px-16 justify-between items-center w-full gap-5">
+                    <label for="check-mobilenav" class="flex flex-col min-w-10 max-w-20 cursor-pointer md:hidden">
+                        <input type="checkbox" id="check-mobilenav" class="peer hidden" />
+                        <span
+                            class="bg-stone-100 rounded-[10px] h-[3.5px] my-[3px] transition-transform duration-[0.4s] ease-custom w-1/2 peer-checked:origin-bottom peer-checked:rotate-45 peer-checked:translate-x-[8px]"></span>
+                        <span
+                            class="bg-stone-100 rounded-[10px] h-[3.5px] my-[3px] transition-transform duration-[0.4s] ease-custom w-full peer-checked:origin-top peer-checked:-rotate-45"></span>
+                        <span
+                            class="bg-stone-100 rounded-[10px] h-[3.5px] my-[3px] transition-transform duration-[0.4s] ease-custom w-3/4 peer-checked:origin-bottom peer-checked:w-1/2 peer-checked:translate-x-[30px] peer-checked:-translate-y-[11px] peer-checked:rotate-45"></span>
+                    </label>
+                    <ul class="hidden md:flex h-8 justify-start md:gap-5 lg:gap-10 size-50 ">
+                        <li href="" class="relative group">
+                            <a href="/" class="font-semibold text-white  text-lg duration-500">
+                                HOME
+                            </a>
+                            <div
+                                class="absolute z-50 -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 bg-white">
+                            </div>
+                        </li>
+                        <li href="javascript:void(0)" class="relative group">
+                            <a href="/about" class="font-semibold  text-white  text-lg duration-500">
+                                ABOUT
+                            </a>
+                            <div class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 bg-stone-100">
+                            </div>
+                        </li>
+                        <li href="javascript:void(0)" class="relative group">
+                            <a href="/proyek" class="font-semibold text-white  text-lg duration-500">
+                                PROYEK
+                            </a>
+                            <div class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 bg-stone-100">
+                            </div>
+                        </li>
+                        <li href="javascript:void(0)" class="relative group">
+                            <a href="/artikel" class="font-semibold text-white  text-lg duration-500">
+                                ARTIKEL
+                            </a>
+                            <div class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 bg-stone-100">
+                            </div>
+                        </li>
+                        <li href="javascript:void(0)" class="relative group">
+                            <a href="/hitungbata" class="font-semibold text-white text-lg duration-500">
+                                <p class="w-32">HITUNG BATA</p>
+                            </a>
+                            <div class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 bg-stone-100">
+                            </div>
+                        </li>
+                        <li href="javascript:void(0)" class="relative group">
+                            <a href="#contact"
+                                class="font-semibold text-white border border-white px-4 py-2 text-lg duration-500">
+                                CONTACT
+                            </a>
+                            <div class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 bg-stone-100">
+                            </div>
+                        </li>
+                    </ul>
+                    <div id="brand"
+                        class="text-lg font-bold text-white transform transition duration-300 ease-in-out hover:scale-110">
+                        <a href="/" class="">
+                            <img src="/static/img/logo/logobar.png" alt="Reclea Brick Logo"
+                                class="w-20 sm:w-32 shadow-lg"/>
+                            <span class="sr-only">Reclea Brick</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-t from-black via-gray-800 to-gray-800 dark:bg-gray-900 p-5 md:p-20">
+            <div class="mb-4 sm:mb-10 mt-20">
+                <h1 class="text-gray-100 text-left font-play-serif font-bold text-xl md:text-5xl  leading-tight"
+                    data-aos="zoom-y-out" data-aos-delay="150">
+                    <span>Apakah Bisa Membangun Rumah dengan Budget 100 Juta?</span>
+                </h1>
+                <p class="text-gray-400 text-sm mb-8">Konstruksi &amp; Material Bangunan · 3 menit baca</p>
+            </div>
+            <div>
+                <div class="relative w-full mb-5 overflow-hidden z-10">
+                    <div class="w-full max-h-96 overflow-hidden flex justify-center items-center">
+                        <img src="/static/img/fotoartikel/rumah-budget-100jt.jpg" alt=""
+                            class="w-full object-cover z-10">
+                        <div class="absolute bottom-0 left-0 p-4 text-sm text-white">Source</div>
+                    </div>
+                </div>
+                <div class="flex gap-5 md:h-1/4 items-center mb-10">
+                    <img src="/static/img/logo/avatarbaru.png" class="size-8 rounded-full" alt="">
+                    <div class="flex flex-col">
+                        <div class="text-slate-200 text-sm">Pahlawan Bumi</div>
+                        <div class="text-sm text-stone-400 font-light">08 April 2022</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap md:flex-nowrap gap-10">
+                    <div class="basis-full md:basis-2/3">
+                        <article class="text-gray-200 md:mb-5">
+                             
+                            <p class="mb-4">
+                                Banyak orang mengurungkan niat membangun rumah karena menganggap biaya pembangunan rumah pasti membutuhkan ratusan juta hingga miliaran rupiah.
+                            </p>
+                            <p class="mb-4">
+                                Tetapi jika Anda sudah memiliki tanah atau lahan sendiri, pertanyaan yang lebih tepat adalah apakah rumah Anda bisa dibangun dengan budget Rp100 juta?
+                            </p>
+                            <p class="mb-4">
+                                Jawabannya adalah pasti bisa. Tetapi tentu ada beberapa hal yang perlu disesuaikan, mulai dari luas bangunan, desain rumah, hingga pemilihan material yang digunakan.
+                            </p>
+                            <p class="mb-8">
+                                Mari kita bahas lebih detail.
+                            </p>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/rumah-budget-100jt-1.jpg" alt="rumah budget minimalis">
+                            <h3 class="mb-2 font-bold text-xl">Rumah Rp100 Juta Bukan Hal yang Mustahil</h3>
+                            <p class="mb-4">
+                                Saat ini biaya pembangunan rumah memang terus mengalami kenaikan. Harga material bangunan, biaya tukang, hingga biaya transportasi ikut memengaruhi total anggaran yang dibutuhkan.
+                            </p>
+                            <p class="mb-4">
+                                Namun jika lahan sudah tersedia dan tidak perlu membeli tanah, dana Rp100 juta masih memungkinkan untuk membangun rumah sederhana yang nyaman untuk ditinggali.
+                            </p>
+                            <p class="mb-2">Biasanya rumah dengan budget tersebut memiliki karakteristik seperti:</p>
+                            <ul class="list-disc list-inside space-y-2 mb-4 text-gray-300">
+                                <li>Luas bangunan sekitar 24–36 m².</li>
+                                <li>Konsep rumah minimalis sederhana.</li>
+                                <li>1 hingga 2 kamar tidur.</li>
+                                <li>1 kamar mandi.</li>
+                                <li>Ruang keluarga yang menyatu dengan ruang makan.</li>
+                                <li>Finishing yang disesuaikan dengan anggaran.</li>
+                            </ul>
+                            <p class="mb-8">
+                                Meski sederhana, rumah tetap bisa terlihat menarik dan nyaman jika direncanakan dengan baik.
+                            </p>
+                    
+                            <h3 class="mb-2 font-bold text-xl">Faktor yang Menentukan Biaya Pembangunan</h3>
+                            <p class="mb-8">
+                                Setiap daerah memiliki biaya pembangunan yang berbeda-beda. Namun secara umum, biaya pembangunan rumah dipengaruhi oleh beberapa faktor berikut:
+                            </p>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/rumah-budget-100jt-2.jpg" alt="rumah minimalis">
+                            <p class="mb-2 font-semibold text-white">1. Luas Bangunan</p>
+                            <p class="mb-4">
+                                Semakin besar rumah yang dibangun, semakin besar pula kebutuhan material dan biaya tenaga kerja.
+                            </p>
+                            <p class="mb-4">
+                                Karena itu, untuk budget Rp100 juta sebaiknya fokus pada kebutuhan utama terlebih dahulu.
+                            </p>
+                            <p class="mb-4">
+                                Rumah dapat diperluas secara bertahap di masa depan ketika kondisi keuangan sudah memungkinkan.
+                            </p>
+                    
+                            <p class="mb-2 font-semibold text-white">2. Desain Rumah</p>
+                            <p class="mb-4">
+                                Desain yang terlalu rumit biasanya membutuhkan biaya lebih tinggi.
+                            </p>
+                            <p class="mb-4">
+                                Sebaliknya, desain minimalis dengan bentuk bangunan sederhana cenderung lebih hemat karena mengurangi kebutuhan material dan mempercepat proses pembangunan.
+                            </p>
+                    
+                            <p class="mb-2 font-semibold text-white">3. Lokasi Pembangunan</p>
+                            <p class="mb-4">
+                                Harga material dan biaya tukang berbeda di setiap daerah.
+                            </p>
+                            <p class="mb-4">
+                                Di beberapa wilayah, budget Rp100 juta mungkin cukup untuk membangun rumah yang lebih luas dibandingkan daerah perkotaan dengan biaya konstruksi yang tinggi.
+                            </p>
+                    
+                            <p class="mb-2 font-semibold text-white">4. Pemilihan Material</p>
+                            <p class="mb-4">
+                                Inilah salah satu faktor yang paling menentukan.
+                            </p>
+                            <p class="mb-4">
+                                Dalam kondisi budget terbatas seperti Rp100 juta, strategi pemilihan material bisa dilakukan dengan lebih fleksibel, yaitu menggunakan material dengan kualitas standar atau sedikit lebih ekonomis untuk beberapa bagian non-struktural seperti keramik, kusen pintu, plafon, atau finishing interior lainnya.
+                            </p>
+                            <p class="mb-4">
+                                Pendekatan ini memungkinkan penghematan anggaran tanpa mengurangi kekuatan utama bangunan. Namun, untuk bagian struktur utama seperti balok tiang dan dinding, sangat disarankan tetap menggunakan material yang bagus, efisien dan berkualitas. Untuk dinding, gunakan <strong class="text-green-500">Bata Hitam Premium Reclea Brick®</strong>. Selain lebih hemat dalam penggunaan semen dan jumlah material, bata hitam premium ini juga membantu mempercepat proses pembangunan sehingga secara keseluruhan biaya tenaga kerja dapat ditekan.
+                            </p>
+                            <p class="mb-8">
+                                Dengan kombinasi pemilihan material yang tepat antara bagian struktural dan non-struktural, pembangunan rumah tetap bisa berjalan efisien, hemat biaya, namun tetap nyaman dan layak huni.
+                            </p>
+                    
+                            <h3 class="mb-2 font-bold text-xl">Strategi Agar Rumah Rp100 Juta Tetap Berkualitas</h3>
+                            <p class="mb-4">
+                                Banyak orang berpikir bahwa rumah murah berarti kualitasnya harus dikorbankan. Padahal tidak selalu demikian.
+                            </p>
+                            <p class="mb-8">
+                                Ada beberapa strategi yang bisa diterapkan agar rumah tetap kokoh dan nyaman meskipun dibangun dengan anggaran terbatas.
+                            </p>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/pembangunan-rumah-ramah-lingkungan.png" alt="rumah sedang dibangun">
+                            <p class="mb-2 font-semibold text-white">- Fokus pada Struktur Utama</p>
+                            <p class="mb-4">
+                                Jangan menghemat biaya pada pondasi, kolom, dan struktur dinding bangunan utama.
+                            </p>
+                            <p class="mb-4">
+                                Bagian ini merupakan fondasi rumah yang akan menentukan keamanan dan ketahanannya dalam jangka panjang.
+                            </p>
+                            <p class="mb-4">
+                                Finishing dapat ditingkatkan secara bertahap, tetapi struktur harus dibuat dengan baik sejak awal.
+                            </p>
+                    
+                            <p class="mb-2 font-semibold text-white">- Gunakan Desain yang Efisien</p>
+                            <p class="mb-4">
+                                Semakin sederhana bentuk bangunan, semakin hemat biaya yang dibutuhkan.
+                            </p>
+                            <p class="mb-4">
+                                Rumah berbentuk persegi atau persegi panjang umumnya lebih ekonomis dibandingkan desain dengan banyak lekukan dan sudut.
+                            </p>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/copywriting-pakai-bata-hitam.jpeg" alt="batu bata hitam terbaru">
+                            <p class="mb-2 font-semibold text-white">- Pilih Material yang Efisien</p>
+                            <p class="mb-4">
+                                Material yang efisien dapat membantu mengurangi kebutuhan bahan, mempercepat pekerjaan, dan menekan biaya keseluruhan proyek.
+                            </p>
+                            <p class="mb-8">
+                                Karena itu, pemilihan batu bata menjadi salah satu hal yang penting untuk diperhatikan.
+                            </p>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/bata-lebih-hemat.png" alt="batu bata rumah">
+                            <h3 class="mb-2 font-bold text-xl">Bata Hitam Premium Reclea Brick® Bisa Membantu Efisiensi Pembangunan</h3>
+                            <p class="mb-4">
+                                Ketika membangun rumah dengan anggaran terbatas, setiap penghematan tentu sangat berarti.
+                            </p>
+                            <p class="mb-4">
+                                Salah satu material yang dapat membantu meningkatkan efisiensi pembangunan adalah <strong class="text-green-500">Bata Hitam Premium Reclea Brick®</strong>.
+                            </p>
+                            <p class="mb-4">
+                                Bata ini memiliki ukuran lebih besar yaitu sekitar 21 x 10 x 5 cm, dibandingkan batu bata merah biasa yang umumnya berukuran 17 x 8 x 4 cm.
+                            </p>
+                            <p class="mb-4">
+                                Karena ukurannya lebih besar, kebutuhan jumlah bata menjadi lebih sedikit.
+                            </p>
+                            <p class="mb-2">Untuk setiap 1 meter persegi dinding:</p>
+                            <ul class="list-disc list-inside space-y-2 mb-4 text-gray-300">
+                                <li>Batu bata merah membutuhkan sekitar 80 keping.</li>
+                                <li>Bata Hitam Premium Reclea Brick® membutuhkan sekitar 68 keping.</li>
+                            </ul>
+                            <p class="mb-4">
+                                Selain itu, setiap sisi bata diproduksi dengan ukuran yang lebih presisi sehingga pemasangan menjadi lebih cepat dan rapi.
+                            </p>
+                            <p class="mb-4">
+                                Keunggulan lainnya adalah penggunaan mortar atau semen yang lebih hemat. Bahkan penggunaan semen dapat dihemat hingga 70% dibandingkan pemasangan batu bata merah konvensional.
+                            </p>
+                            <p class="mb-4">
+                                Bagi proyek pembangunan rumah dengan budget terbatas, efisiensi seperti ini tentu sangat membantu mengendalikan biaya.
+                            </p>
+                            <p class="mb-4">
+                                Kenyamanan rumah juga lebih ditentukan oleh perencanaan yang matang, ventilasi yang baik, pencahayaan yang cukup, serta penggunaan material yang tepat.
+                            </p>
+                            <p class="mb-4">
+                                <strong class="text-green-500">Bata Hitam Premium Reclea Brick®</strong> juga teruji mampu membantu membuat bangunan lebih sejuk hingga 25% dibandingkan penggunaan batu bata merah konvensional.
+                            </p>
+                            <p class="mb-8">
+                                Hal ini dapat membantu menciptakan rumah yang lebih nyaman tanpa harus terlalu bergantung pada pendingin ruangan.
+                            </p>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/bangunrumah-bertahap.jpg" alt=" ">
+                            <h2 class="mb-3 font-bold text-xl text-white">Jadi, Apakah Bisa Membangun Rumah dengan Budget Rp100 Juta?</h2>
+                            <p class="mb-4">
+                                Jawabannya adalah bisa, terutama jika Anda sudah memiliki lahan sendiri dan mampu menyesuaikan desain rumah dengan anggaran yang tersedia.
+                            </p>
+                            <p class="mb-8">
+                                Kuncinya terletak pada perencanaan yang matang, desain yang efisien, serta pemilihan material yang tepat.
+                            </p>
+                             
+                            <div class="bg-gray-700 border border-green-600 rounded-lg p-5 text-center">
+                                <p class="mb-3 font-semibold text-white">Ingin membangun rumah lebih hemat, lebih kuat, kokoh, dan lebih sejuk ?</p>
+                                <p class="mb-4 text-gray-300">Konsultasikan kebutuhan material Anda bersama tim kami — dapatkan rekomendasi terbaik untuk proyek Anda secara gratis.</p>
+                                <a href="https://www.instagram.com/bataramahlingkungan.id" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded transition">
+                                    📲 @bataramahlingkungan.id
+                                </a>
+                            </div>
+                            <!-- <p class="mb-4">
+                                Bersama RECLEA BRICK®, BERANI BERUBAH MENJADI LEBIH BAIK💪
+                            </p> -->
+
+                            <p class="hidden">Banyak yang mengira bangun rumah pasti butuh ratusan juta hingga miliaran. Ternyata dengan lahan sendiri, budget Rp100 juta masih memungkinkan. Ini strategi lengkapnya.</p>
+                            <p class="hidden">bangun rumah budget 100 juta, rumah murah berkualitas, biaya bangun rumah minimalis, strategi hemat bangun rumah, material dinding efisien, bata hitam reclea brick</p>
+<!--                        
+                            <h2 class="mb-4 font-bold text-xl">
+                                Pilih yang Lebih Besar, Kerja Akan Lebih Cepat
+                            </h2>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/" alt=" ">
+                            <p class="mb-4">
+                                Salah satu hal yang langsung terasa dari salah satu produk batu bata unggulan yaitu Bata Hitam Premium Reclea Brick® adalah ukurannya yang lebih besar dibanding batu bata merah biasa.
+                            </p>
+                            <p class="mb-4">
+                                Dengan ukuran sekitar <span class="font-bold">21 x 10 x 5 cm</span>, satu batu bata bisa menutup area lebih luas. Artinya  jumlah bata yang dipasang untuk setiap meter perseginya lebih sedikit dan waktu pengerjaan jadi lebih cepat.
+                            </p>    
+                            <p class="mb-4">
+                                Buat tukang, ini jelas menghemat tenaga mereka. Buat kamu sebagai pemilik bangunan, ini menghemat waktu dan biaya.
+                            </p>
+                            <h2 class="mb-4 font-bold ">
+                                - Lebih Hemat Semen
+                            </h2>
+                            <img class="max-w-60" src="/static/img/fotoartikel/1-sak-semen-untuk-8-meter.jpeg" alt="tips hemat semen bangunan">
+                            <p class="mb-4">
+                                Kalau bicara biaya bangun rumah, semen jadi salah satu pengeluaran terbesar. Pastinya kamu tau dong kalau hampir di tiap sudut bangunan memerlukan semen.
+                            </p>
+                            <p class="mb-4">
+                                Menariknya, penggunaan Bata Hitam Premium yang presisi di tiap sikunya ini bisa mengurangi kebutuhan semen secara signifikan. Pada Bata Hitam Premium Reclea Brick®, ketebalan spesi cukup sekitar 0,5 cm saja.
+                            </p>
+                            <p class="mb-4">
+                                Bandingkan dengan batu bata merah biasa yang bisa membutuhkan 2–3 cm spesi semen.
+                            </p>
+                            <p class="mb-4">
+                                Hasilnya tentu saja sudah sangat jelas, satu sak semen bisa digunakan untuk jumlah bata yang jauh lebih banyak. Artinya lebih hemat.
+                            </p>
+                            <h2 class="mb-4 font-bold ">
+                                - Hasil Lebih Rapi
+                            </h2>
+                            <img class="max-w-60" src="/static/img/fotoartikel/dinding-bata-hitam.png" alt="hasil batu bata ekspos">
+                            
+                            <p class="mb-4">
+                                Masalah umum pada batu bata merah konvensional adalah bentuknya yang tidak seragam. Akibatnya tukang harus menyesuaikan satu per satu saat pemasangan.
+                            </p>
+                            <p class="mb-4">
+                                Dengan batu bata yang presisi, setiap sisi sudah rapi dan siku. Dinding jadi lebih lurus, lebih halus, dan tidak perlu banyak perbaikan.
+                            </p>
+                            <p class="mb-4">
+                                Selain menghemat waktu, hasil akhirnya juga jauh lebih enak dilihat.
+                            </p>
+                            <h2 class="mb-4 font-bold ">
+                                - Kuat dan Tahan Lama
+                            </h2>
+                            <img class="max-w-60" src="/static/img/fotoartikel/bata-hitam-premium-reclea-brick-removebg-preview.png" alt="batu bata paling kuat">
+                            <p class="mb-4">
+                                Batu bata yang tidak teruji kuat dan mudah pecah saat dipasang tentu bikin pekerjaan jadi lebih lama dan boros material.
+                            </p>
+                            <p class="mb-4">
+                                Bata Hitam Premium Reclea Brick® yang diproduksi dengan teknologi tinggi dari negara maju memiliki struktur yang lebih padat dan kuat. Bahkan kekuatannya sudah teruji di laboratorium, sehingga lebih tahan terhadap tekanan dan perubahan cuaca.
+                            </p>
+                            <p class="mb-4">
+                                Ini penting untuk memastikan bangunan tetap kokoh dalam jangka panjang.
+                            </p>
+                            <h2 class="mb-4 font-bold ">
+                                - Lebih Adem untuk Ditinggali
+                            </h2>
+                            
+                            <p class="mb-4">
+                                Selain kuat, kenyamanan juga jadi faktor terpenting.
+                            </p>
+                            <p class="mb-4">
+                                Material dinding yang baik tidak hanya menopang bangunan, tapi juga mempengaruhi suhu di dalam rumah. Batu bata dengan isolasi panas yang baik mampu mengurangi panas dari luar.
+                            </p>
+                            <p class="mb-4">
+                                Nanti rumah akan terasa lebih sejuk dan lebih nyaman tanpa harus bergantung penuh pada AC.
+                            </p>
+                            <h2 class="mb-4 font-bold ">
+                                - Lebih Ramah Lingkungan
+                            </h2>
+                            <img class="max-w-60" src="/static/img/fotoartikel/polusi-membakar-batu-bata-merah.jpg" alt="proses pemabakaran batu bata">
+                            <p class="mb-4">
+                                Saat ini, semakin banyak orang mulai peduli terhadap dampak lingkungan dari pembangunan.
+                            </p>
+                            <p class="mb-4">
+                                Bata Hitam Premium Reclea Brick® diproduksi dari material daur ulang berkualitas dan tidak melalui proses pembakaran seperti batu bata merah yang menghasilkan banyak emisi karbon.
+                            </p>
+                            <img class="max-w-60" src="/static/img/fotoartikel/bata-hitam-presisi.png" alt="">
+                            <p class="mb-8">
+                                Dengan Bata Hitam Premium, emisi karbon yang dihasilkan lebih rendah dan dampaknya terhadap lingkungan juga lebih kecil.
+                            </p>
+                            <p class="mb-4">
+                                Jadi, apakah semua batu bata itu sama?
+                            </p>
+                            
+                            <p class="mb-4">
+                                Jawabannya jelas tidak.
+                            </p>
+                            <p class="mb-4">
+                                Memilih batu bata yang tepat bisa membuat proses pembangunan lebih cepat, lebih hemat, dan hasilnya lebih rapi serta nyaman.
+                            </p>
+                            <p class="mb-4">
+                                Kalau ingin bangun rumah dengan lebih cerdas, semuanya dimulai dari satu hal sederhana yaitu  memilih material yang tepat sejak awal.
+                            </p>
+                            <p class="mb-4">
+                                Dan di situlah Bata Hitam Premium Reclea Brick® menjadi pilihan yang layak dipertimbangkan.
+                            </p> -->
+                            
+
+               
+                            <!-- <p class="mb-4 font-bold">
+                                Mari <span class="font-bold">BERANI BERUBAH MENJADI LEBIH BAIK 💪</span> dengan RECLEA BRICK®
+                            </p> -->
+
+                            
+                            <!-- <p class="mb-4">
+                                Mari <span class="font-bold">BERANI BERUBAH MENJADI LEBIH BAIK 💪</span> dengan RECLEA BRICK
+                            </p>  -->
+                             
+                            
+                            <!-- <img class="max-w-60" src="/static/img/fotoartikel/perbandingan-bata-hitam-dan-bata-merah.png" alt=""> -->
+                            
+                            <!-- <p class="mb-4 font-bold">
+                                BERANI BERUBAH MENJADI LEBIH BAIK 💪
+                            </p> 
+                            
+                            <p class="mb-4">
+                                Butuh konsultasi lebih lanjut untuk
+                                produk <a
+                                    href="https://bataramahlingkungan.co.id/article/Apa-Sih-Kelebihan-Bata-Hitam-Dibanding-Batu-Bata-Lainnya"
+                                    target="_blank" class="font-bold italic">Bata Hitam Premium Reclea Brick</a>? Tim
+                                ahli kami siap membantu Anda.
+                                <br>  
+                                <a href="https://wa.me/6281263837222" target="_blank"
+                                    class="inline-block mt-4 px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition duration-300">Konsultasi
+                                    Gratis via WhatsApp Sekarang!</a>
+                            </p> -->
+
+                            <!-- <p class="mb-4">
+                                Kesadaran masyarakat Medan terhadap isu lingkungan terus meningkat dan hal ini mulai terlihat nyata dalam dunia konstruksi. Semakin banyak pemilik rumah, kontraktor, dan developer properti di Medan yang mulai mempertimbangkan <strong>material bangunan ramah lingkungan</strong> dalam setiap proyek pembangunannya.
+                            </p>
+                            <p class="mb-4">
+                                Kabar baiknya, memilih material yang lebih bertanggung jawab terhadap lingkungan kini tidak lagi sulit. Banyak pilihan material <em>green building</em> yang sudah tersedia dan mudah ditemukan di Medan serta wilayah Sumatera Utara lainnya tanpa harus memesan dari luar kota atau mengeluarkan biaya ekstra yang besar.
+                            </p>
+                            <p class="mb-4">
+                                Berikut beberapa material bangunan ramah lingkungan yang patut Anda pertimbangkan untuk proyek berikutnya.
+                            </p>
+                        
+                             
+                            <h2 class="mb-3 font-bold text-xl text-white">
+                                1. Rangka Atap Baja Ringan
+                            </h2>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/bajaringan-13.jpg" alt=" ">
+                            <p class="mb-4">
+                                Baja ringan telah menjadi salah satu material paling populer di berbagai kota dalam satu dekade terakhir. Alasannya bukan hanya soal harga atau kemudahan ketika pemasangan, tetapi juga dampak lingkungannya yang lebih rendah dibanding kayu.
+                            </p>
+                            <p class="mb-4">
+                                Penggunaan baja ringan untuk rangka atap secara langsung <strong>mengurangi dampak deforestasi terhadap hutan tropis Sumatera</strong> yang selama bertahun-tahun menjadi sumber kayu. Selain itu, baja ringan dapat didaur ulang hampir 100% di akhir masa pakainya hingga tidak ada limbah yang terbuang sia-sia.
+                            </p>
+                            <p class="mb-4">
+                                Keunggulan lainnya adalah bobotnya yang ringan sehingga beban struktur bangunan berkurang, umur pakai yang panjang karena tahan rayap dan tidak lapuk, serta pemasangan yang lebih cepat dan efisien.
+                            </p>
+                            <div class="bg-gray-800 border-l-4 border-green-600 p-4 mb-6 rounded">
+                                <p class="text-sm text-gray-300"><strong class="text-white">Ketersediaan di Medan:</strong> Tersedia luas di berbagai toko material bangunan di Medan, mulai dari distributor besar hingga toko-toko material kecil.</p>
+                            </div>
+                        
+                            <h2 class="mb-3 font-bold text-xl text-white">
+                                2. Cat Tembok Berbahan Dasar Air (Water-Based Paint)
+                            </h2>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/kaleng-cat-tembok-dan-kuas.jpg" alt=" ">
+                            <p class="mb-4">
+                                Cat tembok konvensional berbahan dasar minyak mengandung senyawa organik volatil atau <em>Volatile Organic Compounds</em> (VOC) dalam kadar tinggi. Senyawa ini menguap ke udara selama dan setelah pengecatan, mencemari kualitas udara di dalam dan di luar ruangan. ini berbahaya bagi penghuni rumah dan lingkungan sekitar.
+                            </p>
+                            <p class="mb-4">
+                                <strong>Cat berbahan dasar air (water-based)</strong> hadir sebagai alternatif yang jauh lebih aman. Kandungan VOC-nya sangat rendah, tidak berbau menyengat, cepat kering, dan mudah dibersihkan hanya dengan air. Kualitas dan daya tahannya pun kini sudah setara bahkan melampaui cat berbasis minyak.
+                            </p>
+                            <p class="mb-4">
+                                Beberapa merek besar yang sudah lama beredar di Medan seperti Dulux, Nippon Paint, dan Avitex memiliki lini produk water-based yang lengkap dengan berbagai pilihan warna dan finishing.
+                            </p>
+                            
+                        
+                       
+                            <h2 class="mb-3 font-bold text-xl text-white">
+                                3. Keramik dan Granit dengan Sertifikasi SNI
+                            </h2>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/lantai-keramik-hitam-putih.jpg" alt=" ">
+                            <p class="mb-4">
+                                Pemilihan lantai yang tepat juga berkontribusi pada jejak lingkungan sebuah bangunan. Keramik dan granit lokal bersertifikat SNI (Standar Nasional Indonesia) diproduksi dengan standar efisiensi energi dan pengelolaan limbah yang lebih ketat dibanding produk impor tanpa sertifikasi.
+                            </p>
+                            <p class="mb-4">
+                                Selain itu, memilih produk keramik lokal berarti <strong>mengurangi emisi karbon dari proses transportasi</strong>. Produk tidak perlu dikirim dari kapal dari luar negeri. Ini adalah prinsip sederhana dalam green building yaitu semakin dekat sumber material, semakin kecil jejak karbonnya.
+                            </p>
+                            <p class="mb-4">
+                                Produk dari merek lokal seperti Roman, Mulia, atau Platinum telah lama tersedia di Medan dan memenuhi standar kualitas yang baik dengan dampak lingkungan yang lebih terukur.
+                            </p>
+                            
+                         
+                            <h2 class="mb-3 font-bold text-xl text-white">
+                                4. Waterproofing Berbahan Rendah VOC
+                            </h2>
+                            <img class="max-w-60 mb-4" src="/static/img/fotoartikel/waterproffing-13.jpg" alt=" ">
+                            <p class="mb-4">
+                                Medan dikenal salah satu kota dengan curah hujan yang cukup tinggi sepanjang tahun. Waterproofing atau pelapis anti-bocor adalah kebutuhan hampir semua bangunan di kota ini, terutama untuk bagian dak beton di rooftop, kamar mandi, dan dinding eksterior.
+                            </p>
+                            <p class="mb-4">
+                                Produk waterproofing konvensional seringkali mengandung bahan kimia berbahaya dengan kadar VOC tinggi. Kini tersedia produk waterproofing generasi baru yang <strong>berbahan dasar air dengan VOC rendah</strong>, tidak beracun, namun tetap memberikan perlindungan maksimal terhadap rembesan dan kebocoran.
+                            </p>
+                            <p class="mb-4">
+                                Merek seperti Sika, Fosroc, dan beberapa merek lokal sudah memiliki varian produk ramah lingkungan yang tersedia di distributor bahan bangunan di Medan.
+                            </p>
+        
+                            <h2 class="mb-3 font-bold text-xl text-white">
+                                    5. Bata Hitam Premium Reclea Brick® — Produk Lokal Medan Bersertifikat
+                                </h2>
+                                <img class="max-w-60 mb-4" src="/static/img/fotoartikel/perbandingan-bata-hitam-dan-bata-merah.png" alt="batu bata medan">
+                                <p class="mb-4">
+                                    Di antara semua pilihan material dinding yang tersedia di Medan, <strong class="text-green-600">Bata Hitam Premium Reclea Brick®</strong> memiliki keistimewaan tersendiri. ini adalah produk lokal yang diproduksi di Sumatera Utara, bukan material impor atau dari luar pulau.
+                                </p>
+                                <p class="mb-0">
+                                    Artinya, jejak karbon dari transportasi material ini jauh lebih kecil dan Anda turut mendukung industri lokal setiap kali memilihnya.
+                                </p>
+                            
+                            <p class="mb-4">
+                                Namun yang membuat Reclea Brick® benar-benar menonjol bukan hanya asalnya melainkan komitmen nyata terhadap lingkungan yang sudah terverifikasi secara independen. Produk batu bata ini diproduksi dengan teknologi tinggi dari negara maju tanpa pembakaran yang minim emisi karbon. Sangat berbeda dengan batu bata merah konvensional yang perlu dibakar dengan suhu tinggi dan menghasilkan banyak polusi udara serta emisi karbon yang tinggi.
+                            </p>
+                        
+                            <h3 class="mb-3 font-bold text-lg text-green-600">Gold Green Label — 3 Tahun Berturut-turut</h3>
+                            <p class="mb-4">
+                                Reclea Brick® adalah satu-satunya produk bata di Sumatera Utara yang telah meraih <strong>Sertifikat Gold Green Label selama 3 tahun berturut-turut</strong>. Penghargaan ini diberikan oleh lembaga independen berdasarkan penilaian menyeluruh terhadap proses produksi, efisiensi sumber daya, dan dampak lingkungan produk secara keseluruhan.
+                            </p>
+                            <p class="mb-4">
+                                Bata Hitam Premium ini terbuat dari bahan daur ulang yang sudah diuji di laboratorium dan terbukti menghasilkan keping bata yang lebih unggul
+                            </p>
+                        
+                            <h3 class="mb-3 font-bold text-lg text-green-600">Hemat Semen hingga 70%</h3>
+                            <p class="mb-4">
+                                Produksi semen adalah salah satu proses industri paling intensif karbon di dunia. Semen sangat penting dalam proses pembangunan seluruh bidang kontruksi. Karena bentuknya yang bagus dan presisi tiap siku, Bata Hitam Premium Reclea Brick® hanya membutuhkan spesi sekitar <strong>0,5 cm</strong>. Ini akan menghemat konsumsi semen hingga 70% dibanding batu bata merah konvensional. Ini adalah kontribusi nyata dalam mengurangi emisi karbon dari setiap proyek pembangunan.
+                            </p>
+                        
+                            <h3 class="mb-3 font-bold text-lg text-green-600">Ukuran Lebih Besar, Lebih Efisien</h3>
+                            <p class="mb-6">
+                                Dengan dimensi <strong>21 × 10 × 5 cm</strong> yang konsisten dan setiap siku benar-benar presisi, jumlah keping yang dibutuhkan lebih sedikit per meter persegi dinding. Lebih sedikit material berarti lebih sedikit energi produksi dan lebih sedikit limbah di lapangan karena ada garansi <strong>PECAH GANTI BARU</strong>.
+                            </p>
+                        
+                            <div class="bg-gray-800 border-l-4 border-green-600 p-4 mb-8 rounded">
+                                <p class="text-sm text-gray-300"><strong class="text-white">Ketersediaan di Medan:</strong> Bata Hitam Premium Reclea Brick® diproduksi lokal di Sumatera Utara dan tersedia langsung untuk proyek di Medan dan sekitarnya. Sudah digunakan di berbagai komplek perumahan premium di Medan seperti Vienna Botanical Living, Royal Residence, USU Residence, JCITY, dan banyak lainnya.</p>
+                            </div>
+                        
+                   
+                            <h2 class="mb-3 font-bold text-xl text-white">Ringkasan Material Ramah Lingkungan di Medan</h2>
+                            <div class="overflow-x-auto mb-8">
+                                <table class="w-full text-sm border border-gray-600 rounded">
+                                    <thead>
+                                        <tr class="bg-gray-700 text-white">
+                                            <th class="text-left p-3 border border-gray-600">Material</th>
+                                            <th class="text-left p-3 border border-gray-600">Keunggulan Lingkungan</th>
+                                            <th class="text-left p-3 border border-gray-600">Tersedia di Medan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border border-gray-700">
+                                            <td class="p-3 font-medium">Rangka Baja Ringan</td>
+                                            <td class="p-3 text-gray-300">Mengurangi tebang kayu, 100% daur ulang</td>
+                                            <td class="p-3 text-center text-green-400">✅</td>
+                                        </tr>
+                                        <tr class="bg-gray-800 border border-gray-700">
+                                            <td class="p-3 font-medium">Cat Water-Based</td>
+                                            <td class="p-3 text-gray-300">VOC rendah, tidak mencemari udara</td>
+                                            <td class="p-3 text-center text-green-400">✅</td>
+                                        </tr>
+                                        <tr class="border border-gray-700">
+                                            <td class="p-3 font-medium">Keramik Lokal SNI</td>
+                                            <td class="p-3 text-gray-300">Emisi transportasi rendah, standar produksi ketat</td>
+                                            <td class="p-3 text-center text-green-400">✅</td>
+                                        </tr>
+                                        <tr class="bg-gray-800 border border-gray-700">
+                                            <td class="p-3 font-medium">Waterproofing Low-VOC</td>
+                                            <td class="p-3 text-gray-300">Tidak beracun, aman untuk penghuni</td>
+                                            <td class="p-3 text-center text-green-400">✅</td>
+                                        </tr>
+                                        
+                                        <tr class="bg-gray-800 border border-gray-700">
+                                            <td class="p-3 font-medium">Bata Hitam Premium Reclea Brick®</td>
+                                            <td class="p-3 text-gray-300">Gold Green Label 3 tahun, hemat semen 70%, produk lokal, Ramah lingkungan, minim limbah dan minim emisi karbon</td>
+                                            <td class="p-3 text-center text-green-400 font-bold">✅ Lokal</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        
+                    
+                            <p class="mb-4">
+                                Membangun rumah ramah lingkungan di Medan bukan lagi sesuatu yang sulit atau mahal. Dengan semakin banyaknya pilihan material green building yang tersedia secara lokal, setiap pemilik rumah kini bisa berkontribusi nyata terhadap lingkungan tanpa harus mengorbankan kualitas bangunan.
+                            </p>
+                            <p class="mb-4">
+                                Mulai dari rangka atap baja ringan, cat water-based, keramik lokal bersertifikat, waterproofing low-VOC,  hingga <strong class="text-green-600">Bata Hitam Premium Reclea Brick®</strong> yang lebih unggul dan telah bersertifikat Gold Green Label. Semua pilihan ini ada di depan Anda, dan semuanya bisa didapatkan di Medan.
+                            </p>
+        
+                        
+            
+                            <div class="bg-gray-800  rounded-lg p-5 text-center">
+                                <p class="mb-3 font-semibold ">Ingin membangun dengan material ramah lingkungan di Medan?</p>
+                                <p class="mb-4 ">Konsultasikan kebutuhan proyek Anda bersama tim Reclea Brick® sekarang.</p>
+                                <a href="https://www.instagram.com/bataramahlingkungan.id" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded transition">
+                                    📲 @bataramahlingkungan.id
+                                </a>
+                            </div> -->
+
+                        </article>
+                    </div>
+                    <div class="h-full sticky top-44 px-10 basis-full md:basis-1/3 rounded-xl flex flex-col gap-4 ">
+                        <hr class="block md:hidden mb-10">
+                        <div class="flex flex-wrap justify-center gap-2 mb-4 text-center">
+                            <a href="{{ url_for('homes') }}"
+                                class="inline-block px-4 py-2 bg-zinc-400 text-white rounded">All</a>
+                            <a href="{{ url_for('category', category_name='design') }}"
+                                class="inline-block px-4 py-2 bg-zinc-400 text-white rounded">Design</a>
+                            <a href="{{ url_for('category', category_name='konstruksi') }}"
+                                class="inline-block px-4 py-2 bg-zinc-400 text-white rounded">Konstruksi</a>
+                            <a href="{{ url_for('category', category_name='interior') }}"
+                                class="inline-block px-4 py-2 bg-zinc-400 text-white rounded">Interior</a>
+                            <a href="{{ url_for('category', category_name='exterior') }}"
+                                class="inline-block px-4 py-2 bg-zinc-400 text-white rounded">Exterior</a>
+                            <a href="{{ url_for('category', category_name='alat-alat-unik') }}"
+                                class="inline-block px-4 py-2 bg-zinc-400 text-white rounded">Alat-alat Unik</a>
+                        </div>
+                        <div class="mb-10 md:mb-0 p-0 md:p-5">
+                            <div class="font-semibold text-stone-50 font-montserrat mb-5">Most Viewed</div>
+                            <ul class="flex flex-col gap-2">
+                                <li class="group hover:bg-stone-950/50 duration-300">
+                                    <a href="https://bataramahlingkungan.co.id/article/reclea-brick-bata-hitam-premium-meraih-penghargaan-top-brand-2024"
+                                        class="flex flex-col gap-1">
+                                        <div class="text-stone-200 group-hover:text-white">Reclea Brick, Bata Hitam
+                                            Premium Meraih Penghargaan TOP BRAND 2024</div>
+                                        <div class="text-stone-500 text-sm">Design | 16 Agustus 2024</div>
+                                    </a>
+                                </li>
+                                <li class="group hover:bg-stone-950/50 duration-300">
+                                    <a href="https://bataramahlingkungan.co.id/article/jangan-asal-pilih-kalau-gamau-rumah-kalian-runtuh-kenali-berbagai-jenis-batu-bata"
+                                        class="flex flex-col gap-1">
+                                        <div class="text-stone-200 group-hover:text-white">Jangan Asal Pilih Kalau Gamau
+                                            Rumah Kalian Runtuh! Kenali Berbagai Jenis Batu Bata</div>
+                                        <div class="text-stone-500 text-sm">Konstruksi | 24 Juli 2024</div>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="px-5 md:px-20 mx-auto opacity-15">
+            <hr class="">
+        </div>
+
+
+        <section class="bg-black p-5 md:p-20">
+            <div class=" mb-10 ">
+                <h1 class="text-white text-3xl font-bold">Artikel Lainnya ></h1>
+            </div>
+
+        </section>
+
+        <hr>
+
+
+        <footer id="contact">
+            <div class="relative bg-black p-5 md:p-20 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-0">
+                <div id="particles" class="w-full h-full absolute inset-0"></div>
+                <div class="relative flex flex-col gap-5 bg-black">
+                    <div id="particles" class="">
+                        <p class="font-play-serif text-xl text-white text-left" data-aos="zoom-y-out"
+                            data-aos-delay="0">/Get in
+                            touch</p>
+                        <h2 data-aos="zoom-y-out" data-aos-delay="150"
+                            class="text-white text-left font-play-serif font-bold text-4xl lg:text-[80px] md:text-[64px] sm:text-[64px] leading-tight">
+                            <span class="typed-text" data-strings='["Kontak Kami", "Temui Kami"]'></span>
+                        </h2>
+                    </div>
+
+                    <ul class="grid grid-cols-1 gap-10">
+                        <li class="flex gap-10 items-start" data-aos="zoom-y-out" data-aos-delay="300">
+                            <div
+                                class="group p-5 bg-white rounded-lg flex items-center justify-center transform transition-transform duration-300 hover:scale-110">
+                                <a href="https://wa.me/6281263837222" class="inline-block ">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 308 308"
+                                        stroke-width="0.5"
+                                        class="w-6 h-6 group-hover:text-green-500 transition-colors duration-300">
+                                        <g id="XMLID_468_">
+                                            <path id="XMLID_469_"
+                                                d="M227.904,176.981c-0.6-0.288-23.054-11.345-27.044-12.781c-1.629-0.585-3.374-1.156-5.23-1.156 c-3.032,0-5.579,1.511-7.563,4.479c-2.243,3.334-9.033,11.271-11.131,13.642c-0.274,0.313-0.648,0.687-0.872,0.687 c-0.201,0-3.676-1.431-4.728-1.888c-24.087-10.463-42.37-35.624-44.877-39.867c-0.358-0.61-0.373-0.887-0.376-0.887 c0.088-0.323,0.898-1.135,1.316-1.554c1.223-1.21,2.548-2.805,3.83-4.348c0.607-0.731,1.215-1.463,1.812-2.153 c1.86-2.164,2.688-3.844,3.648-5.79l0.503-1.011c2.344-4.657,0.342-8.587-0.305-9.856c-0.531-1.062-10.012-23.944-11.02-26.348 c-2.424-5.801-5.627-8.502-10.078-8.502c-0.413,0,0,0-1.732,0.073c-2.109,0.089-13.594,1.601-18.672,4.802 c-5.385,3.395-14.495,14.217-14.495,33.249c0,17.129,10.87,33.302,15.537,39.453c0.116,0.155,0.329,0.47,0.638,0.922 c17.873,26.102,40.154,45.446,62.741,54.469c21.745,8.686,32.042,9.69,37.896,9.69c0.001,0,0.001,0,0.001,0 c2.46,0,4.429-0.193,6.166-0.364l1.102-0.105c7.512-0.666,24.02-9.22,27.775-19.655c2.958-8.219,3.738-17.199,1.77-20.458 C233.168,179.508,230.845,178.393,227.904,176.981z">
+                                            </path>
+                                            <path id="XMLID_470_"
+                                                d="M156.734,0C73.318,0,5.454,67.354,5.454,150.143c0,26.777,7.166,52.988,20.741,75.928L0.212,302.716 c-0.484,1.429-0.124,3.009,0.933,4.085C1.908,307.58,2.943,308,4,308c0.405,0,0.813-0.061,1.211-0.188l79.92-25.396 c21.87,11.685,46.588,17.853,71.604,17.853C240.143,300.27,308,232.923,308,150.143C308,67.354,240.143,0,156.734,0z M156.734,268.994c-23.539,0-46.338-6.797-65.936-19.657c-0.659-0.433-1.424-0.655-2.194-0.655c-0.407,0-0.815,0.062-1.212,0.188 l-40.035,12.726l12.924-38.129c0.418-1.234,0.209-2.595-0.561-3.647c-14.924-20.392-22.813-44.485-22.813-69.677 c0-65.543,53.754-118.867,119.826-118.867c66.064,0,119.812,53.324,119.812,118.867 C276.546,215.678,222.799,268.994,156.734,268.994z">
+                                            </path>
+                                        </g>
+                                    </svg>
+                                </a>
+                            </div>
+                            <ul class="text-white list-disc">
+                                <li>
+                                    <a href="https://wa.me/6281263837222" class="text-white hover:underline">
+                                        +62 812 6383 7222
+                                    </a>
+                                </li>
+                                <!-- <li>
+                                                    <a href="https://wa.me/6281263837222" class="text-white hover:underline">
+                                                        +62 877 9477 (A)
+                                                    </a>
+                                                </li> -->
+                            </ul>
+                        </li>
+                        <li class="flex gap-10 items-start" data-aos="zoom-y-out" data-aos-delay="450">
+                            <div
+                                class="group p-5 bg-white rounded-lg flex items-center justify-center transform transition-transform duration-300 hover:scale-110">
+                                <a href="mailto:recleabrick@gmail.com">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor"
+                                        class="w-6 h-6 group-hover:text-blue-500 transition-colors duration-300">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <ul class="text-white list-disc">
+                                <li><a href="mailto:recleabrick@gmail.com" class="text-white hover:underline">
+                                        recleabrick@gmail.com
+                                    </a></li>
+                            </ul>
+                        </li>
+                        <li class="flex gap-10 items-start" data-aos="zoom-y-out" data-aos-delay="600">
+                            <div
+                                class="group p-5 bg-white rounded-lg flex items-center justify-center transform transition-transform duration-300 hover:scale-110">
+                                <a href="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Jl.%20Lintas%20Sumatra%20Jl.%20Medan%20-%20Tebing%20Tinggi%20No.Km.42,%20Asam%20Kumbang,%20Kec.%20Perbaungan,%20Kota%20Medan,%20Sumatera%20Utara%2020986+(Reclea%20Brick)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                                    target="_blank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor"
+                                        class="w-6 h-6 group-hover:  transition-colors duration-300">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <ul class="text-white list-disc">
+                                <li>
+                                    <h1 class="font-bold">Kantor</h1>
+                                    <a href="https://maps.app.goo.gl/KVtB6oMo9tcPryHz5 " class="hover:underline">Jl.
+                                        Komp. CBD Polonia Blk. B No.70, Sari Rejo, Kec. Medan
+                                        Polonia, Kota Medan, Sumatera Utara </a>
+                                </li>
+                                <li>
+                                    <h1 class="font-bold">Pabrik</h1>
+                                    <a href="https://maps.app.goo.gl/qfLw3PmcaWfT5XCd6 " class="hover:underline">Jl.
+                                        Medan - Tebing Tinggi, Kec. Perbaungan, Kab. Serdang Berdagai, Sumatera
+                                        Utara</a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+                    </ul>
+                </div>
+                <div class="rounded-xl overflow-hidden" data-aos="zoom-y-out" data-aos-delay="750">
+                    <div style="width: 100%"><iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.1361287042596!2d98.67379566817844!3d3.5560949426284414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131d8b89d8acb%3A0xbea04c25520bf119!2sReclea%20Brick!5e0!3m2!1sen!2sid!4v1717668075126!5m2!1sen!2sid"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                </div>
+            </div>
+
+            <div
+                class="relative p-5 md:p-20 flex flex-wrap justify-start lg:justify-around lg:gap-0 border-y border-y-stone-600 bg-black">
+                <div id="particles2" class="w-full h-full absolute inset-0"></div>
+                <!-- <div id="particles7" class="w-full h-full absolute inset-0"></div> -->
+                <div class="basis-full md:basis-1/2 lg:basis-1/4 md:px-10 mb-10 lg:mb-0" data-aos="zoom-y-out"
+                    data-aos-delay="0">
+                    <img src="/static/img/logo/logoreclea0.png" class="w-full max-w-60" alt="">
+                </div>
+                <div class="basis-full md:basis-1/2 lg:basis-1/4 md:px-10 mb-10 lg:mb-0" data-aos="zoom-y-out"
+                    data-aos-delay="150">
+                    <div class="text-white font-semibold text-2xl font-montserrat">Visi & Misi</div>
+                    <p class="mt-5 text-white/80 ">
+                        RECLEA BRICK berperan aktif dalam pelestarian lingkungan untuk menciptakan masa depan yang lebih
+                        hijau dan berkelanjutan
+
+                    </p>
+                </div>
+                <div class="basis-full md:basis-1/2 lg:basis-1/4 md:px-10 mb-10 lg:mb-0" data-aos="zoom-y-out"
+                    data-aos-delay="300">
+                    <div class="text-white font-semibold text-2xl font-montserrat">Temukan Kami</div>
+                    <div
+                        class="flex flex-row content-center xs:justify-center gap-6 w-full lg:basis-2/3 md:basis-3/4 basis-4/5 mt-5">
+                        <div class="text-partial h-8 transform transition duration-300 ease-in-out hover:scale-150">
+                            <!--<a aria-label="Facebook" href="https://www.facebook.com/" target="_blank" rel="external"-->
+                            <!--    class="">-->
+                            <!--    <svg xmlns="http://www.w3.org/2000/svg" width="18.5" height="22" viewBox="0 0 320 512">-->
+                            <!--        <path fill="#FFFFFF"-->
+                            <!--            d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z">-->
+                            <!--        </path>-->
+                            <!--    </svg>-->
+                            <!--</a>-->
+                        </div>
+                        <div class="text-partial h-8 transform transition duration-300 ease-in-out hover:scale-150">
+                            <a aria-label="Instagram" href="https://www.instagram.com/bataramahlingkungan.id"
+                                target="_blank" rel="external">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18.5" height="22" viewBox="0 0 448 512"
+                                    class="hover:text-red-500">
+                                    <path fill="#FFFFFF"
+                                        d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="text-partial h-8 transform transition duration-300 ease-in-out hover:scale-150">
+                            <a aria-label="Tiktok" href="https://www.tiktok.com/@recleabrick" target=" _blank"
+                                rel="external" class="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18.5" height="22" viewBox="0 0 448 512">
+                                    <path fill="#FFFFFF"
+                                        d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="text-partial h-8 transform transition duration-300 ease-in-out hover:scale-150">
+                            <a aria-label="Whatsapp" href="https://wa.me/6281263837222" target="_blank" rel="external"
+                                class="">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18.5" height="22" viewBox="0 0 448 512">
+                                    <path fill="#FFFFFF"
+                                        d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="lg:px-20 md:px-0 sm:px-0">
+                <div class="flex justify-center items-center lg:gap-12 md:gap-10 gap-6 p-5 md:px-20">
+                    <div class="text-white text-xs font-light md:font-normal md:text-base text-center">
+                        CopyRight &copy; 2024 Recleabrick. All Rights Reserved designed by
+                        <a href="https://www.instagram.com/ninjafly.id/"
+                            class="underline italic transition-transform duration-300 ease-in-out hover:scale-110  hover:border hover:border-white">Ninjafly.id</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+
+    <div id="offscreen-nav-container"
+        class="fixed top-0 left-0 w-screen h-svh bg-stone-900 z-10 flex flex-col justify-between -translate-x-full md:hidden duration-300">
+        <div class="flex flex-col gap-10 p-5">
+            <div class="flex justify-between text-white">
+                <div class=""></div>
+                <div class=""></div>
+            </div>
+            <ul class="flex flex-col gap-5 p-5">
+                <li href="javascript:void(0)" class="relative group">
+                    <a href="/" class="font-semibold text-stone-300 group-hover:text-stone-200 text-xl duration-300">
+                        Home
+                    </a>
+                    <div
+                        class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 group-hover:bg-stone-200 bg-stone-100">
+                    </div>
+                </li>
+                <li href="javascript:void(0)" class="relative group">
+                    <a href="/about"
+                        class="font-semibold text-stone-300 group-hover:text-stone-200 text-xl duration-300">
+                        About
+                    </a>
+                    <div
+                        class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 group-hover:bg-stone-200 bg-stone-100">
+                    </div>
+                </li>
+                <li href="javascript:void(0)" class="relative group">
+                    <a href="/proyek"
+                        class="font-semibold text-stone-300 group-hover:text-stone-200 text-xl duration-300">
+                        Proyek
+                    </a>
+                    <div
+                        class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 group-hover:bg-stone-200 bg-stone-100">
+                    </div>
+                </li>
+                <li href="javascript:void(0)" class="relative group">
+                    <a href="/artikel"
+                        class="font-semibold text-stone-300 group-hover:text-stone-200 text-xl duration-300">
+                        Artikel
+                    </a>
+                    <div
+                        class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 group-hover:bg-stone-200 bg-stone-100">
+                    </div>
+                </li>
+                <li href="javascript:void(0)" class="relative group">
+                    <a href="/hitungbata"
+                        class="font-semibold text-stone-300 group-hover:text-stone-200 text-xl duration-300">
+                        Hitung Bata
+                    </a>
+                    <div
+                        class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 group-hover:bg-stone-200 bg-stone-100">
+                    </div>
+                </li>
+                <li class="relative group">
+                    <a href="#contact" onclick="toggleSideNav(false)"
+                        class="font-semibold text-stone-300 group-hover:text-stone-200 text-xl duration-300">
+                        Kontak Kami
+                    </a>
+                    <div
+                        class="absolute -bottom-2 left-0 w-0 duration-500 group-hover:w-full h-1 group-hover:bg-stone-200 bg-stone-100">
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div
+            class="text-white text-xs font-light md:font-normal md:text-base text-center p-5 border-t border-stone-600 ">
+            CopyRight &copy; 2024 Recleabrick. All Rights Reserved designed by
+            <a href="https://www.instagram.com/ninjafly.id/"
+                class="underline italic transition-transform duration-300 ease-in-out hover:scale-110 hover:text-red-700">Ninjafly.id</a>
+        </div>
+    </div>
+
+    <div id="scrollToTopBtn"
+        class="w-max-xs md:w-fit z-10 rounded-full border border-white p-3 md:p-3 fixed bottom-10 md:bottom-10 bg-black/50 left-5 md:left-8 scroll-to-top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+            class="h-6 w-6 md:h-8 md:w-8 stroke-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 18.75 7.5-7.5 7.5 7.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 7.5-7.5 7.5 7.5" />
+        </svg>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+
+
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.js"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- <script src="/static/js/mkaj8h3rbnu.js"></script> -->
+    <script src="/static/js/mouse.js"></script>
+    <script src="/static/js/video.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fslightbox/3.0.9/index.min.js"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="/static/js/particle2.js"></script>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const typedElements = document.querySelectorAll('.typed-text');
+
+            const options = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5 // Adjust the threshold as needed
+            };
+
+            const handleTypedIntersection = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const strings = JSON.parse(entry.target.getAttribute('data-strings'));
+                        new Typed(entry.target, { // Use entry.target directly instead of querying by ID
+                            strings: strings, // Add a delay for each string
+                            typeSpeed: 75,
+                            backSpeed: 50,
+                            startDelay: 500,
+                            backDelay: 3000,
+                            loop: true,
+                            smartBackspace: true, // Default value
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(handleTypedIntersection, options);
+
+            typedElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+    </script>
+
+    <script>
+        const toggleSideNav = (isOpen) => {
+            const checkbox = document.getElementById('check-mobilenav');
+            checkbox.checked = isOpen;
+            const navContainer = document.getElementById('offscreen-nav-container');
+            const body = document.body;
+
+            navContainer.classList.toggle('-translate-x-full', !isOpen);
+            navContainer.classList.toggle('translate-x-0', isOpen);
+
+            body.classList.toggle('overflow-hidden', isOpen);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init();
+
+            const checkbox = document.getElementById('check-mobilenav');
+
+            checkbox.addEventListener('change', () => {
+                toggleSideNav(checkbox.checked);
+            });
+        });
+    </script>
+
+</html>
