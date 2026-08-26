@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BAB II dan BAB III Skripsi</title>
+<style>
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000000;
+        margin: 2.54cm 2.54cm 2.54cm 2.54cm; /* Standar Margin 1 Inch / Skripsi */
+        text-align: justify;
+    }
+    h1 {
+        font-size: 14pt;
+        font-weight: bold;
+        text-align: center;
+        text-transform: uppercase;
+        margin-top: 24pt;
+        margin-bottom: 12pt;
+        line-height: 1.5;
+    }
+    h2 {
+        font-size: 12pt;
+        font-weight: bold;
+        text-align: left;
+        margin-top: 18pt;
+        margin-bottom: 6pt;
+    }
+    h3 {
+        font-size: 12pt;
+        font-weight: bold;
+        text-align: left;
+        margin-top: 12pt;
+        margin-bottom: 4pt;
+    }
+    h4 {
+        font-size: 12pt;
+        font-weight: bold;
+        font-style: italic;
+        text-align: left;
+        margin-top: 8pt;
+        margin-bottom: 2pt;
+    }
+    p {
+        text-indent: 1.27cm; /* Indentasi awal paragraf standar skripsi */
+        margin-top: 0pt;
+        margin-bottom: 6pt;
+    }
+    .no-indent {
+        text-indent: 0cm;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10pt;
+        margin-bottom: 12pt;
+        font-size: 11pt;
+    }
+    table, th, td {
+        border: 1px solid #000000;
+    }
+    th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+        text-align: center;
+        padding: 6pt;
+    }
+    td {
+        padding: 5pt;
+        vertical-align: top;
+    }
+    .text-center {
+        text-align: center;
+    }
+    .caption-table, .caption-figure {
+        font-size: 11pt;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 8pt;
+        margin-bottom: 4pt;
+        text-indent: 0;
+    }
+    .formula-box {
+        text-align: center;
+        margin: 10pt 0;
+        font-style: italic;
+    }
+    ol, ul {
+        margin-top: 0pt;
+        margin-bottom: 6pt;
+        padding-left: 1.27cm;
+    }
+    li {
+        margin-bottom: 3pt;
+        text-align: justify;
+    }
+    .diagram-box {
+        border: 1px dashed #444;
+        background-color: #fafafa;
+        padding: 10pt;
+        margin: 10pt 0;
+        font-family: monospace;
+        font-size: 10pt;
+        white-space: pre-wrap;
+        line-height: 1.2;
+    }
+</style>
+</head>
+<body>
+
+<!-- ================================================================= -->
+<!--                            BAB II                                 -->
+<!-- ================================================================= -->
+
+<h1>BAB II<br>TINJAUAN PUSTAKA</h1>
+
+<h2>2.1 Penelitian Terdahulu</h2>
+<p>Kajian mengenai pengenalan mutu, kematangan, dan varietas komoditas hortikultura berbasis pengolahan citra digital telah banyak dikembangkan menggunakan berbagai metode ekstraksi ciri dan algoritma klasifikasi cerdas. Tinjauan terhadap penelitian terdahulu diperlukan guna memetakan posisi penelitian, memahami kelebihan dan keterbatasan metode yang digunakan, serta membuktikan orisinalitas dari penelitian yang dilaksanakan.</p>
+
+<p>Penelitian oleh Faradita dan Harahap (2024) mengkaji klasifikasi kematangan buah berbasis citra digital menggunakan ruang warna RGB dan HSV dengan algoritma <i>K-Nearest Neighbor</i> (KNN). Hasil penelitian tersebut menunjukkan bahwa penggunaan ruang warna HSV menghasilkan nilai akurasi yang lebih stabil dibandingkan ruang warna RGB murni karena saluran <i>Hue</i> dan <i>Saturation</i> mampu memisahkan informasi kromatik dari intensitas pencahayaan (<i>Value</i>). Namun, metode KNN memiliki kelemahan pada tingginya komputasi saat inferensi data dalam jumlah besar dan rentan terhadap ketidakseimbangan skala fitur.</p>
+
+<p>Penelitian lain yang dilakukan oleh Rahman et al. (2024) menerapkan metode <i>Support Vector Machine</i> (SVM) untuk mengidentifikasi tingkat kematangan buah klimakterik berdasarkan fitur tekstur <i>Gray Level Co-occurrence Matrix</i> (GLCM) dan fitur warna. Penelitian tersebut membuktikan bahwa SVM dengan <i>Radial Basis Function</i> (RBF) <i>kernel</i> mampu memisahkan ruang fitur non-linier secara optimal pada data berdimensi tinggi dengan tingkat akurasi mencapai di atas 90%. Meskipun demikian, penelitian tersebut belum membandingkan performa SVM dengan metode pengklasifikasi linier diskriminan serta belum diimplementasikan pada perangkat bergerak (*mobile*).</p>
+
+<p>Selanjutnya, Zulkifli dan Fajri (2024) membandingkan performa <i>Linear Discriminant Analysis</i> (LDA) dan Naive Bayes untuk reduksi dimensi dan klasifikasi mutu buah berbasis citra digital. Hasil studi menunjukkan bahwa LDA sangat efisien dalam mereduksi multikolinearitas antar variabel fitur dan menghasilkan waktu komputasi yang sangat cepat, menjadikannya kandidat yang sangat potensial untuk diterapkan pada perangkat berdaya komputasi terbatas seperti *smartphone* Android. Akan tetapi, performa LDA dapat menurun apabila distribusi data antar kelas memiliki kovariansi yang sangat heterogen.</p>
+
+<p>Kajian spesifik mengenai karakteristik fisikokimia dan nutrisi buah terung belanda telah dipaparkan secara komprehensif oleh Layuk et al. (2025). Studi tersebut menjelaskan transisi perubahan pigmen kulit buah terung belanda dari hijau pekat (fase mentah), semburat kuning-oranye (fase mengkal), merah keunguan (fase matang optimal), hingga kecokelatan kusam berair (fase busuk/lewat matang). Perubahan spektral warna ini menjadi landasan ilmiah yang kuat bahwa kuantisasi warna pada ruang HSV merupakan deskriptor paling representatif dalam menentukan tingkat kematangan terung belanda.</p>
+
+<p class="caption-table">Tabel 2.1 Perbandingan Penelitian Terdahulu dengan Penelitian yang Diusulkan</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 5%;">No</th>
+            <th style="width: 20%;">Peneliti & Tahun</th>
+            <th style="width: 20%;">Objek Penelitian</th>
+            <th style="width: 20%;">Metode & Fitur</th>
+            <th style="width: 15%;">Hasil / Akurasi</th>
+            <th style="width: 20%;">Perbedaan dengan Penelitian Ini</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="text-center">1</td>
+            <td>Faradita & Harahap (2024)</td>
+            <td>Buah Tomat dan Jeruk</td>
+            <td>Ruang Warna RGB, HSV, Algoritma KNN</td>
+            <td>Akurasi rata-rata 87.5%</td>
+            <td>Objek berbeda, tidak menggunakan SVM/LDA, belum berbasis Android.</td>
+        </tr>
+        <tr>
+            <td class="text-center">2</td>
+            <td>Rahman et al. (2024)</td>
+            <td>Buah Klimakterik (Pisang & Pepaya)</td>
+            <td>Ekstraksi Warna, GLCM, Algoritma SVM (RBF)</td>
+            <td>Akurasi 91.2%</td>
+            <td>Fokus pada tekstur dan SVM saja, tidak membandingkan dengan LDA, belum diuji pada variasi resolusi citra.</td>
+        </tr>
+        <tr>
+            <td class="text-center">3</td>
+            <td>Zulkifli & Fajri (2024)</td>
+            <td>Mutu Buah Hortikultura</td>
+            <td>Fitur Warna RGB, LDA vs Naive Bayes</td>
+            <td>Akurasi LDA 86.4%</td>
+            <td>Tidak menggunakan ruang warna HSV, tidak menggunakan model SVM, pengujian berbasis *desktop/notebook*.</td>
+        </tr>
+        <tr>
+            <td class="text-center">4</td>
+            <td>Layuk et al. (2025)</td>
+            <td>Terung Belanda (*Solanum betaceum*)</td>
+            <td>Analisis Fisikokimia, Pigmentasi Karotenoid & Antosianin</td>
+            <td>Identifikasi transisi pigmen visual kematangan</td>
+            <td>Penelitian bersifat agronomis/kimia pangan tanpa komputasi klasifikasi citra digital.</td>
+        </tr>
+        <tr>
+            <td class="text-center">5</td>
+            <td><b>Penelitian Ini (2026)</b></td>
+            <td><b>Terung Belanda (Takengon, Aceh Tengah)</b></td>
+            <td><b>Ekstraksi Nilai HSV, Komparasi SVM vs LDA, Variasi Resolusi (150x150 & 200x200)</b></td>
+            <td><b>Target evaluasi: Akurasi, Presisi, Recall, F1-Score, dan Waktu Inferensi pada Android</b></td>
+            <td><b>Menggunakan 4 kelas kematangan (800 citra), membandingkan 2 resolusi dan 2 algoritma (SVM & LDA), diimplementasikan secara *real-time* berbasis Android.</b></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.2 Terung Belanda (*Solanum betaceum*)</h2>
+<p>Terung belanda (*Solanum betaceum* Cav. atau sinonimnya *Cyphomandra betacea*) merupakan tanaman perdu tahunan dari famili Solanaceae yang tumbuh subur di wilayah dataran tinggi dengan iklim sejuk dan ketinggian 800–2.000 meter di atas permukaan laut. Di Indonesia, salah satu sentra budidaya terbesar terung belanda terletak di kawasan Dataran Tinggi Gayo, Kabupaten Aceh Tengah (Takengon).</p>
+
+<p>Secara morfologis, buah terung belanda berbentuk bulat telur (ovoid) dengan panjang berkisar antara 5–10 cm dan diameter 3–5 cm dengan bagian ujung yang meruncing. Kulit buahnya licin dan mengalami gradasi warna yang sangat signifikan selama fase pematangan, yang dipengaruhi oleh sintesis pigmen klorofil, karotenoid, dan antosianin (Layuk et al., 2025). Dalam penelitian ini, tingkat kematangan terung belanda dikelompokkan ke dalam empat kelas mutu visual:</p>
+<ol>
+    <li><b>Mentah (*Unripe*):</b> Kulit buah didominasi oleh warna hijau tua pekat hingga hijau kekuningan, tekstur buah sangat keras, dan kadar asam sangat tinggi dengan kandungan antosianin minimal.</li>
+    <li><b>Mengkal (*Half-ripe*):</b> Kulit buah mulai mengalami degradasi klorofil, memperlihatkan perpaduan warna kuning kecokelatan, oranye muda, atau semburat ungu kemerahan parsial.</li>
+    <li><b>Matang (*Ripe*):</b> Kulit buah berwarna merah tua, merah marun, atau keunguan merata. Daging buah lunak, beraroma khas, dengan keseimbangan rasa manis-asam optimal yang siap dikonsumsi segar atau diolah.</li>
+    <li><b>Busuk (*Rotten/Overripe*):</b> Kulit buah tampak kusam, berwarna cokelat gelap kehitaman, timbul bercak nekrotik, berkerut, serta kehilangan turgor sel akibat pembusukan mikroba atau over-fermentasi.</li>
+</ol>
+
+<p class="caption-table">Tabel 2.2 Karakteristik Visual dan Fisik Tingkat Kematangan Terung Belanda</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 15%;">Kelas Kematangan</th>
+            <th style="width: 35%;">Ciri Visual Dominan</th>
+            <th style="width: 25%;">Karakteristik Fisik</th>
+            <th style="width: 25%;">Kondisi Pemanfaatan</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Mentah</td>
+            <td>Hijau pekat, hijau zaitun, tanpa semburat merah</td>
+            <td>Sangat keras, getah pekat</td>
+            <td>Belum layak konsumsi</td>
+        </tr>
+        <tr>
+            <td>Mengkal</td>
+            <td>Oranye kekuningan dengan sedikit semburat merah</td>
+            <td>Agak keras, kadar air sedang</td>
+            <td>Penyimpanan/Distribusi jarak jauh</td>
+        </tr>
+        <tr>
+            <td>Matang</td>
+            <td>Merah marun pekat hingga ungu merata</td>
+            <td>Kenyal, berair, aroma khas</td>
+            <td>Konsumsi segar / Industri jus</td>
+        </tr>
+        <tr>
+            <td>Busuk</td>
+            <td>Cokelat kehitaman, bercak basah, kusam</td>
+            <td>Lembek, berlendir, kulit keriput</td>
+            <td>Afkir / Tidak layak konsumsi</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.3 Pengolahan Citra Digital (*Digital Image Processing*)</h2>
+<p>Citra digital merupakan representasi visual dua dimensi dari suatu fungsi intensitas cahaya kontinu \( f(x, y) \), di mana \( x \) dan \( y \) menyatakan koordinat spasial bidang, dan nilai amplitudo \( f \) pada koordinat tersebut disebut sebagai intensitas atau derajat keabuan (*gray level*) atau nilai piksel (Gonzalez & Woods, 2018). Dalam format diskrit, citra digital dimodelkan sebagai matriks berukuran \( M \times N \), di mana setiap elemen matriks merepresentasikan nilai warna pada piksel bersangkutan.</p>
+
+<p>Tahapan pengolahan citra digital dalam sistem klasifikasi terung belanda ini meliputi akuisisi citra, pra-pemrosesan (*preprocessing*), ekstraksi ciri warna, dan klasifikasi. Tahap pra-pemrosesan citra memegang peranan krusial untuk menyelaraskan dimensi data citra melalui teknik *image resizing* (pengubahan ukuran piksel) dan normalisasi matriks, sehingga data masukan memiliki homogenitas ukuran sebelum diekstraksi nilainya.</p>
+
+<h2>2.4 Ruang Warna HSV (*Hue, Saturation, Value*)</h2>
+<p>Ruang warna standar yang dihasilkan oleh sensor kamera perangkat seluler umumnya berformat RGB (*Red, Green, Blue*). Namun, ruang warna RGB memiliki keterkaitan erat (*high correlation*) antar ketiga salurannya terhadap perubahan intensitas pencahayaan (*luminance*). Hal ini menyebabkan nilai R, G, dan B mudah berubah drastis saat terjadi variasi bayangan atau perbedaan intensitas cahaya lingkungan.</p>
+
+<p>Untuk mengatasi kelemahan tersebut, ruang warna HSV (*Hue, Saturation, Value*) digunakan sebagai representasi warna yang lebih mendekati mekanisme persepsi visual manusia. Model silinder HSV memisahkan komponen kromatik murni dari komponen kecerahan:</p>
+<ul>
+    <li><b>Hue (\(H\)):</b> Menyatakan panjang gelombang dominan atau warna murni (seperti merah, kuning, hijau, biru). Nilai \(H\) dinyatakan dalam besaran sudut lingkaran dari \(0^\circ\) hingga \(360^\circ\) (pada implementasi digital 8-bit diskalakan antara 0–179 atau 0–255).</li>
+    <li><b>Saturation (\(S\)):</b> Menyatakan tingkat kemurnian atau kejenuhan warna, yaitu seberapa banyak warna putih yang tercampur ke dalam warna murni. Nilai \(S\) berkisar antara 0 (abu-abu/pudar) hingga 1 atau 0–255 (sangat pekat).</li>
+    <li><b>Value (\(V\)):</b> Menyatakan derajat kecerahan (*brightness*) dari warna, berkisar dari 0 (hitam total) hingga 1 atau 0–255 (sangat terang).</li>
+</ul>
+
+<p>Konversi dari ruang warna RGB yang telah dinormalisasi (\(R', G', B' \in [0, 1]\)) ke dalam ruang warna HSV dirumuskan secara matematis sebagai berikut (Gonzalez & Woods, 2018):</p>
+
+<div class="formula-box">
+    \( C_{max} = \max(R', G', B') \) <br>
+    \( C_{min} = \min(R', G', B') \) <br>
+    \( \Delta = C_{max} - C_{min} \)
+</div>
+
+<p class="no-indent">Perhitungan nilai <i>Hue</i> (\(H\)):</p>
+<div class="formula-box">
+    \[
+    H = \begin{cases} 
+      0^\circ, & \text{jika } \Delta = 0 \\
+      60^\circ \times \left( \frac{G' - B'}{\Delta} \bmod 6 \right), & \text{jika } C_{max} = R' \\
+      60^\circ \times \left( \frac{B' - R'}{\Delta} + 2 \right), & \text{jika } C_{max} = G' \\
+      60^\circ \times \left( \frac{R' - G'}{\Delta} + 4 \right), & \text{jika } C_{max} = B'
+    \end{cases}
+    \]
+</div>
+
+<p class="no-indent">Perhitungan nilai <i>Saturation</i> (\(S\)):</p>
+<div class="formula-box">
+    \[
+    S = \begin{cases} 
+      0, & \text{jika } C_{max} = 0 \\
+      \frac{\Delta}{C_{max}}, & \text{jika } C_{max} > 0 
+    \end{cases}
+    \]
+</div>
+
+<p class="no-indent">Perhitungan nilai <i>Value</i> (\(V\)):</p>
+<div class="formula-box">
+    \[
+    V = C_{max}
+    \]
+</div>
+
+<p>Dari saluran \(H, S,\) dan \(V\) yang diekstraksi dari setiap piksel citra buah, dihitung nilai statistik momen warna tingkat pertama (rata-rata/*mean*) dan tingkat kedua (standar deviasi/*standard deviation*) sebagai vektor fitur masukan model klasifikasi:</p>
+<div class="formula-box">
+    \[
+    \mu = \frac{1}{N} \sum_{i=1}^{N} P_i \quad , \quad \sigma = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (P_i - \mu)^2}
+    \]
+</div>
+<p class="no-indent">di mana \(P_i\) adalah nilai intensitas piksel ke-\(i\) pada masing-masing kanal (\(H, S, V\)), dan \(N\) adalah total piksel pada citra objek.</p>
+
+<h2>2.5 *Support Vector Machine* (SVM)</h2>
+<p><i>Support Vector Machine</i> (SVM) merupakan algoritma pembelajaran mesin terawasi (*supervised machine learning*) yang dikembangkan oleh Vladimir Vapnik, yang bekerja berdasarkan prinsip <i>Structural Risk Minimization</i> (SRM) (Vapnik, 1995). Tujuan utama SVM adalah menemukan bidang pemisah terbaik (*optimal hyperplane*) yang memaksimalkan batas jarak (*margin*) antara dua atau lebih kelas data dalam ruang vektor fitur.</p>
+
+<p>Diberikan sekumpulan data latih \( (\mathbf{x}_i, y_i) \) di mana \( \mathbf{x}_i \in \mathbb{R}^d \) merupakan vektor fitur dan \( y_i \in \{-1, +1\} \) adalah label kelas. Persamaan <i>hyperplane</i> linier didefinisikan sebagai:</p>
+<div class="formula-box">
+    \[
+    \mathbf{w}^T \mathbf{x} + b = 0
+    \]
+</div>
+<p class="no-indent">di mana \( \mathbf{w} \) adalah vektor bobot (*weight vector*) normal terhadap <i>hyperplane</i> dan \( b \) adalah nilai bias (*offset*). Margin pemisah optimal dicapai dengan meminimalkan norma \( \|\mathbf{w}\| \), yang diformulasikan sebagai masalah optimasi kuadratik (*Quadratic Programming*):</p>
+<div class="formula-box">
+    \[
+    \min_{\mathbf{w}, b, \xi} \frac{1}{2} \|\mathbf{w}\|^2 + C \sum_{i=1}^{n} \xi_i
+    \]
+    \[
+    \text{dengan kendala: } y_i (\mathbf{w}^T \mathbf{x}_i + b) \ge 1 - \xi_i \quad \text{dan} \quad \xi_i \ge 0, \quad \forall i=1, \dots, n
+    \]
+</div>
+<p class="no-indent">di mana \( \xi_i \) adalah variabel kelonggaran (*slack variable*) untuk data yang tidak terpisah sempurna (*soft-margin*), dan \( C \) adalah parameter regularisasi yang mengatur kompromi antara pemaksimalan margin dan toleransi kesalahan klasifikasi.</p>
+
+<p>Untuk menangani data non-linier, SVM menerapkan teknik *Kernel Trick* yang memetakan data fitur berdimensi rendah ke ruang berdimensi lebih tinggi (\( \Phi(\mathbf{x}) \)). Beberapa fungsi kernel yang umum digunakan adalah:</p>
+<ol>
+    <li>Kernel Linier: \( K(\mathbf{x}_i, \mathbf{x}_j) = \mathbf{x}_i^T \mathbf{x}_j \)</li>
+    <li>Kernel <i>Radial Basis Function</i> (RBF) / Gaussian: \( K(\mathbf{x}_i, \mathbf{x}_j) = \exp\left(-\gamma \|\mathbf{x}_i - \mathbf{x}_j\|^2\right) \)</li>
+    <li>Kernel Polinomial: \( K(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i^T \mathbf{x}_j + c)^d \)</li>
+</ol>
+
+<p>Karena klasifikasi kematangan terung belanda melibatkan empat kelas (mentah, mengkal, matang, busuk), diterapkan strategi multikelas <i>One-vs-Rest</i> (OvR) atau <i>One-vs-One</i> (OvO) untuk memecah permasalahan multikelas menjadi serangkaian klasifikasi biner.</p>
+
+<h2>2.6 *Linear Discriminant Analysis* (LDA)</h2>
+<p><i>Linear Discriminant Analysis</i> (LDA) atau diskriminan Fisher adalah metode statistik klasik dan pembelajaran mesin yang digunakan untuk reduksi dimensi terawasi sekaligus klasifikasi linier (Bishop, 2006). LDA bekerja dengan mencari kombinasi linier dari fitur-fitur yang memaksimalkan rasio variansi antar-kelas (*between-class scatter*) terhadap variansi di dalam kelas (*within-class scatter*).</p>
+
+<p>Misalkan terdapat \( C \) kelas data (\( C = 4 \)). Matriks hamburan dalam kelas (*within-class scatter matrix*, \( \mathbf{S}_W \)) dan matriks hamburan antarkelas (*between-class scatter matrix*, \( \mathbf{S}_B \)) dirumuskan sebagai:</p>
+<div class="formula-box">
+    \[
+    \mathbf{S}_W = \sum_{c=1}^{C} \sum_{\mathbf{x} \in \mathcal{X}_c} (\mathbf{x} - \boldsymbol{\mu}_c)(\mathbf{x} - \boldsymbol{\mu}_c)^T
+    \]
+    \[
+    \mathbf{S}_B = \sum_{c=1}^{C} N_c (\boldsymbol{\mu}_c - \boldsymbol{\mu})(\boldsymbol{\mu}_c - \boldsymbol{\mu})^T
+    \]
+</div>
+<p class="no-indent">di mana \( \boldsymbol{\mu}_c \) adalah rata-rata vektor fitur pada kelas \( c \), \( \boldsymbol{\mu} \) adalah rata-rata global seluruh data, \( N_c \) adalah jumlah sampel pada kelas \( c \), dan \( \mathcal{X}_c \) adalah himpunan sampel pada kelas \( c \).</p>
+
+<p>Tujuan LDA adalah menemukan vektor proyeksi \( \mathbf{W} \) yang memaksimalkan kriteria Fisher (*Fisher’s criterion*):</p>
+<div class="formula-box">
+    \[
+    J(\mathbf{W}) = \frac{\mathbf{W}^T \mathbf{S}_B \mathbf{W}}{\mathbf{W}^T \mathbf{S}_W \mathbf{W}}
+    \]
+</div>
+<p class="no-indent">Solusi optimal dari persamaan di atas diperoleh melalui perhitungan nilai eigen dan vektor eigen (*generalized eigenvalue problem*):</p>
+<div class="formula-box">
+    \[
+    \mathbf{S}_W^{-1} \mathbf{S}_B \mathbf{w} = \lambda \mathbf{w}
+    \]
+</div>
+<p>Dengan memproyeksikan data ke ruang diskriminan yang dibentuk oleh vektor eigen tersebut, pemisahan antar kelas kematangan buah terung belanda dapat dihitung dengan fungsi jarak linier atau probabilitas posterior secara cepat dan komputasional yang ringan.</p>
+
+<h2>2.7 Sistem Operasi Android dan Komputasi Bergerak</h2>
+<p>Android merupakan sistem operasi berbasis kernel Linux yang dirancang khusus untuk perangkat layar sentuh bergerak seperti telepon pintar (*smartphone*) dan komputer tablet. Android menyediakan kerangka kerja aplikasi (*Application Framework*) yang kaya, memungkinkan pengembang memanfaatkan sensor perangkat keras secara langsung, termasuk modul kamera perangkat (*Camera2 API / CameraX*) untuk akuisisi citra secara *real-time*.</p>
+
+<p>Dalam konteks implementasi kecerdasan buatan pada perangkat bergerak (*edge AI / on-device inference*), model pembelajaran mesin yang telah dilatih pada lingkungan desktop dapat dikonversi atau diintegrasikan ke dalam format pustaka Android (seperti format *OpenCV Android SDK* atau *TensorFlow Lite / ONNX Runtime*). Pendekatan inferensi langsung pada perangkat (*on-device*) memberikan keuntungan signifikan berupa ketiadaan ketergantungan koneksi internet (*offline execution*), perlindungan privasi data pengguna, dan latensi pemrosesan yang sangat rendah.</p>
+
+<h2>2.8 Evaluasi Kinerja Model Klasifikasi</h2>
+<p>Kinerja model klasifikasi SVM dan LDA dievaluasi secara kuantitatif menggunakan matriks konfusi (*confusion matrix*). Matriks ini memetakan perbandingan antara label aktual (*ground truth*) dengan label prediksi sistem (Sokolova & Lapalme, 2009).</p>
+
+<p class="caption-table">Tabel 2.3 Matriks Konfusi untuk Evaluasi Klasifikasi Multikelas (4 Kelas)</p>
+<table>
+    <thead>
+        <tr>
+            <th colspan="2" rowspan="2" style="width: 30%;">Matriks Konfusi</th>
+            <th colspan="4" style="width: 70%;">Prediksi Sistem</th>
+        </tr>
+        <tr>
+            <th>Mentah</th>
+            <th>Mengkal</th>
+            <th>Matang</th>
+            <th>Busuk</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th rowspan="4">Aktual<br>(Ground Truth)</th>
+            <th>Mentah</th>
+            <td class="text-center"><b>TP<sub>Mentah</sub></b></td>
+            <td class="text-center">E<sub>12</sub></td>
+            <td class="text-center">E<sub>13</sub></td>
+            <td class="text-center">E<sub>14</sub></td>
+        </tr>
+        <tr>
+            <th>Mengkal</th>
+            <td class="text-center">E<sub>21</sub></td>
+            <td class="text-center"><b>TP<sub>Mengkal</sub></b></td>
+            <td class="text-center">E<sub>23</sub></td>
+            <td class="text-center">E<sub>24</sub></td>
+        </tr>
+        <tr>
+            <th>Matang</th>
+            <td class="text-center">E<sub>31</sub></td>
+            <td class="text-center">E<sub>32</sub></td>
+            <td class="text-center"><b>TP<sub>Matang</sub></b></td>
+            <td class="text-center">E<sub>34</sub></td>
+        </tr>
+        <tr>
+            <th>Busuk</th>
+            <td class="text-center">E<sub>41</sub></td>
+            <td class="text-center">E<sub>42</sub></td>
+            <td class="text-center">E<sub>43</sub></td>
+            <td class="text-center"><b>TP<sub>Busuk</sub></b></td>
+        </tr>
+    </tbody>
+</table>
+
+<p>Dari matriks konfusi di atas, metrik evaluasi kinerja dihitung berdasarkan formula berikut:</p>
+<ol>
+    <li><b>Akurasi (*Accuracy*):</b> Persentase total data yang diprediksi secara tepat oleh model.
+        <div class="formula-box">
+            \[
+            \text{Accuracy} = \frac{\sum_{i=1}^{C} \text{TP}_i}{\text{Total Seluruh Sampel}} \times 100\%
+            \]
+        </div>
+    </li>
+    <li><b>Presisi (*Precision*):</b> Rasio ketepatan prediksi positif untuk setiap kelas spesifik.
+        <div class="formula-box">
+            \[
+            \text{Precision}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FP}_c} \times 100\%
+            \]
+        </div>
+    </li>
+    <li><b>Recall / Sensitivitas:</b> Kemampuan model mengenali seluruh data positif pada kelas bersangkutan.
+        <div class="formula-box">
+            \[
+            \text{Recall}_c = \frac{\text{TP}_c}{\text{TP}_c + \text{FN}_c} \times 100\%
+            \]
+        </div>
+    </li>
+    <li><b>F1-Score:</b> Rata-rata harmonik antara presisi dan recall.
+        <div class="formula-box">
+            \[
+            \text{F1-Score}_c = 2 \times \frac{\text{Precision}_c \times \text{Recall}_c}{\text{Precision}_c + \text{Recall}_c} \times 100\%
+            \]
+        </div>
+    </li>
+</ol>
+
+
+<!-- ================================================================= -->
+<!--                            BAB III                                -->
+<!-- ================================================================= -->
+
+<h1>BAB III<br>METODOLOGI PENELITIAN</h1>
+
+<h2>3.1 Tahapan Penelitian</h2>
+<p>Metodologi penelitian dirancang secara sistematis untuk menjawab rumusan masalah dan mencapai tujuan penelitian. Alur pelaksanaan penelitian digambarkan melalui diagram tahapan penelitian pada Gambar 3.1.</p>
+
+<p class="caption-figure">Gambar 3.1 Diagram Alir Tahapan Penelitian</p>
+<div class="diagram-box">
++-----------------------------------------------------------------------+
+|                    1. IDENTIFIKASI MASALAH & STUDI PUSTAKA             |
+|   (Karakteristik Terung Belanda, Ruang Warna HSV, Teori SVM & LDA)    |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|               2. PENGUMPULAN DATA PRIMER (TAKENGON, ACEH TENGAH)       |
+|    (800 Citra: 200 Mentah, 200 Mengkal, 200 Matang, 200 Busuk)        |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|                  3. PRA-PEMROSESAN CITRA (PREPROCESSING)              |
+|        - Resize Variasi Resolusi: 150 x 150 piksel & 200 x 200 piksel |
+|        - Normalisasi Intensitas Nilai Piksel                          |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|                     4. EKSTRAKSI FITUR RUANG WARNA HSV                |
+|        - Konversi Matriks RGB ke HSV                                  |
+|        - Ekstraksi Fitur Statistik Warna (Mean & Standar Deviasi)     |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|             5. PEMBAGIAN DATASET & PELATIHAN MODEL KLASIFIKASI        |
+|        - Pembagian Data: 80% Data Latih (640) & 20% Data Uji (160)    |
+|        - Pelatihan Algoritma SVM (Tuning Parameter Kernel C & Gamma)  |
+|        - Pelatihan Algoritma LDA (Matriks Hamburan Sw & Sb)           |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|              6. PENGEMBANGAN APLIKASI BERBASIS ANDROID                |
+|        - Desain Antarmuka Pengguna (UI/UX) & Modul Kamera             |
+|        - Integrasi Ekstraksi HSV & Engine Model Inferensi             |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|               7. PENGUJIAN, EVALUASI & ANALISIS KOMPARATIF            |
+|        - Evaluasi Model: Confusion Matrix, Accuracy, F1-Score         |
+|        - Analisis Komparasi Pengaruh Resolusi (150x150 vs 200x200)    |
+|        - Pengujian Aplikasi Android (Black Box Testing & Response Time)|
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|                     8. PENYUSUNAN KESIMPULAN & LAPORAN                |
++-----------------------------------------------------------------------+
+</div>
+
+<h2>3.2 Tempat dan Waktu Penelitian</h2>
+<p>Penelitian ini dilaksanakan dengan ketentuan lokasi dan rentang waktu sebagai berikut:</p>
+<ol>
+    <li><b>Lokasi Pengambilan Sampel Citra:</b> Perkebunan dan pasar hortikultura di Takengon, Kecamatan Bebesen dan Kecamatan Lut Tawar, Kabupaten Aceh Tengah, Provinsi Aceh. Lokasi ini dipilih karena merupakan sentra utama budidaya buah terung belanda di wilayah dataran tinggi Aceh.</li>
+    <li><b>Lokasi Pengembangan dan Eksperimen Sistem:</b> Laboratorium Rekayasa Perangkat Lunak dan Komputasi Cerdas.</li>
+    <li><b>Waktu Penelitian:</b> Penelitian berlangsung selama 6 (enam) bulan, terhitung mulai tahap survei lapangan, akuisisi data, perancangan model, pemrograman aplikasi Android, hingga tahap pengujian dan penulisan laporan akhir skripsi.</li>
+</ol>
+
+<h2>3.3 Alat dan Bahan Penelitian</h2>
+<p>Kelancaran pelaksanaan penelitian didukung oleh seperangkat instrumen perangkat keras (*hardware*) dan perangkat lunak (*software*) dengan spesifikasi yang tertera pada Tabel 3.1.</p>
+
+<p class="caption-table">Tabel 3.1 Instrumen Perangkat Keras dan Perangkat Lunak Penelitian</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 10%;">Kategori</th>
+            <th style="width: 35%;">Nama Alat / Bahan</th>
+            <th style="width: 55%;">Spesifikasi / Fungsi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="3" class="text-center"><b>Perangkat Keras (*Hardware*)</b></td>
+            <td>Laptop Pengembangan</td>
+            <td>Processor Intel Core i7 / AMD Ryzen 7, RAM 16 GB DDR4, SSD 512 GB NVMe, GPU NVIDIA GeForce RTX. Digunakan untuk pelatihan model dan pengembangan program.</td>
+        </tr>
+        <tr>
+            <td><i>Smartphone</i> Akuisisi & Pengujian</td>
+            <td>Smartphone Android dengan kamera utama 48 MP/64 MP, RAM 6 GB/8 GB, OS Android 11+ (API Level 30 ke atas). Digunakan untuk pengambilan data primer dan eksekusi pengujian aplikasi *mobile*.</td>
+        </tr>
+        <tr>
+            <td>Aksesoris Studio Mini</td>
+            <td>Kotak foto studio (*light box*) dengan pencahayaan LED konstan (putih netral 5500K) dan alas latar belakang datar untuk menjaga konsistensi pencahayaan pemotretan.</td>
+        </tr>
+        <tr>
+            <td rowspan="5" class="text-center"><b>Perangkat Lunak (*Software*)</b></td>
+            <td>Sistem Operasi</td>
+            <td>Microsoft Windows 11 64-bit / Linux Ubuntu.</td>
+        </tr>
+        <tr>
+            <td>Lingkungan Komputasi Model</td>
+            <td>Python 3.10+, Jupyter Notebook / Google Colab, pustaka Scikit-Learn, OpenCV-Python, NumPy, Pandas, Matplotlib, dan Seaborn.</td>
+        </tr>
+        <tr>
+            <td>IDE Aplikasi Android</td>
+            <td>Android Studio (Hedgehog/Iguana), Android SDK, bahasa pemrograman Kotlin / Java.</td>
+        </tr>
+        <tr>
+            <td>Pustaka Integrasi Mobile</td>
+            <td>OpenCV Android SDK / TensorFlow Lite Runtime / NDK untuk inferensi ekstraksi ciri dan model klasifikasi langsung di perangkat.</td>
+        </tr>
+        <tr>
+            <td>Perangkat Dokumentasi</td>
+            <td>Microsoft Office Word, Mendeley Desktop (manajemen sitasi APA 7th edition), draw.io / StarUML.</td>
+        </tr>
+        <tr>
+            <td class="text-center"><b>Bahan Penelitian</b></td>
+            <td>Sampel Fisik Buah Terung Belanda</td>
+            <td>Sampel buah terung belanda segar dari Takengon dengan 4 kategori tingkat kematangan: Mentah, Mengkal, Matang, dan Busuk.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>3.4 Pengumpulan Dataset (*Data Acquisition*)</h2>
+<p>Data yang digunakan dalam penelitian ini merupakan data primer berupa citra digital buah terung belanda yang diambil langsung menggunakan kamera *smartphone*. Pengumpulan data dilakukan dengan protokol pemotretan terstandarisasi sebagai berikut:</p>
+<ol>
+    <li><b>Jarak Pemotretan:</b> Kamera diposisikan tegak lurus terhadap objek pada jarak konstan berkisar antara 20–30 cm.</li>
+    <li><b>Latar Belakang (*Background*):</b> Objek diletakkan di atas latar belakang netral (putih/abu-abu terang) untuk meminimalkan derau visual di luar area buah.</li>
+    <li><b>Variasi Posisi:</b> Pengambilan citra mencakup berbagai sudut rotasi buah (tampak depan, samping, dan posisi terbalik) guna memperkaya variasi sebaran spasial warna.</li>
+    <li><b>Jumlah Dataset:</b> Total citra yang dikumpulkan berjumlah 800 citra dengan distribusi seimbang (*balanced dataset*), yaitu 200 citra untuk setiap kelas kematangan.</li>
+</ol>
+
+<p>Dataset sebanyak 800 citra kemudian dibagi ke dalam dua kelompok, yaitu data latih (*training data*) sebesar 80% (640 citra) dan data uji (*testing data*) sebesar 20% (160 citra) menggunakan metode pembagian terstratifikasi (*stratified random split*) sebagaimana dirincikan pada Tabel 3.2.</p>
+
+<p class="caption-table">Tabel 3.2 Distribusi Dataset Citra Buah Terung Belanda</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 10%;">No</th>
+            <th style="width: 30%;">Kelas Kematangan</th>
+            <th style="width: 20%;">Jumlah Total Citra</th>
+            <th style="width: 20%;">Data Latih (80%)</th>
+            <th style="width: 20%;">Data Uji (20%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="text-center">1</td>
+            <td>Mentah (*Unripe*)</td>
+            <td class="text-center">200</td>
+            <td class="text-center">160</td>
+            <td class="text-center">40</td>
+        </tr>
+        <tr>
+            <td class="text-center">2</td>
+            <td>Mengkal (*Half-ripe*)</td>
+            <td class="text-center">200</td>
+            <td class="text-center">160</td>
+            <td class="text-center">40</td>
+        </tr>
+        <tr>
+            <td class="text-center">3</td>
+            <td>Matang (*Ripe*)</td>
+            <td class="text-center">200</td>
+            <td class="text-center">160</td>
+            <td class="text-center">40</td>
+        </tr>
+        <tr>
+            <td class="text-center">4</td>
+            <td>Busuk (*Rotten*)</td>
+            <td class="text-center">200</td>
+            <td class="text-center">160</td>
+            <td class="text-center">40</td>
+        </tr>
+        <tr>
+            <td colspan="2" class="text-center"><b>Total Keseluruhan</b></td>
+            <td class="text-center"><b>800</b></td>
+            <td class="text-center"><b>640</b></td>
+            <td class="text-center"><b>160</b></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>3.5 Pra-Pemrosesan Citra (*Preprocessing*)</h2>
+<p>Tahap pra-pemrosesan bertujuan menyiapkan citra masukan agar berada dalam format dan dimensi yang seragam sebelum dilakukan ekstraksi fitur. Langkah-langkah pra-pemrosesan meliputi:</p>
+<ol>
+    <li><b>Penskalaan Ukuran Citra (*Image Resizing*):</b> Citra asli hasil jepretan kamera yang beresolusi tinggi diubah ukurannya (*resize*) menjadi dua variasi ukuran target, yaitu:
+        <ul>
+            <li>Resolusi Variasi 1: \( 150 \times 150 \) piksel</li>
+            <li>Resolusi Variasi 2: \( 200 \times 200 \) piksel</li>
+        </ul>
+        Perbandingan kedua resolusi ini dilakukan untuk menganalisis efisiensi komputasi terhadap tingkat akurasi klasifikasi saat dijalankan pada perangkat Android.
+    </li>
+    <li><b>Normalisasi Nilai Piksel:</b> Nilai intensitas piksel kanal RGB yang berada pada rentang bilangan bulat [0, 255] dinormalisasi ke dalam rentang riil [0.0, 1.0] untuk mempermudah perhitungan matematis pada tahap konversi ruang warna.</li>
+</ol>
+
+<h2>3.6 Ekstraksi Ciri Warna HSV</h2>
+<p>Ekstraksi fitur merupakan proses mereduksi representasi data citra mentah menjadi sekumpulan nilai deskriptor numerik yang membedakan karakteristik fisik tiap kelas kematangan. Prosedur ekstraksi fitur warna HSV adalah sebagai berikut:</p>
+<ol>
+    <li>Matriks citra hasil *resize* dikonversi dari ruang warna RGB ke ruang warna HSV menggunakan formulasi standar yang telah dijabarkan pada Subbab 2.4.</li>
+    <li>Area objek buah diisolasi untuk mengambil nilai kanal \(H\), \(S\), dan \(V\) dari setiap piksel objek.</li>
+    <li>Dari saluran \(H\), \(S\), dan \(V\), dihitung nilai statistik momen warna, yaitu:
+        <ul>
+            <li>Rata-rata nilai <i>Hue</i> (\(\mu_H\))</li>
+            <li>Rata-rata nilai <i>Saturation</i> (\(\mu_S\))</li>
+            <li>Rata-rata nilai <i>Value</i> (\(\mu_V\))</li>
+            <li>Standar deviasi nilai <i>Hue</i> (\(\sigma_H\))</li>
+            <li>Standar deviasi nilai <i>Saturation</i> (\(\sigma_S\))</li>
+            <li>Standar deviasi nilai <i>Value</i> (\(\sigma_V\))</li>
+        </ul>
+    </li>
+    <li>Keenam nilai statistik tersebut digabungkan menjadi sebuah vektor fitur 6-dimensi:
+        <div class="formula-box">
+            \[
+            \mathbf{x} = \left[ \mu_H, \mu_S, \mu_V, \sigma_H, \sigma_S, \sigma_V \right]^T
+            \]
+        </div>
+        Vektor fitur ini menjadi masukan utama bagi algoritma klasifikasi SVM dan LDA.
+    </li>
+</ol>
+
+<h2>3.7 Perancangan dan Pelatihan Model Klasifikasi</h2>
+<p>Pada tahap ini, dilakukan perancangan skema pelatihan untuk kedua algoritma klasifikasi:</p>
+
+<h3>3.7.1 Pelatihan Model Support Vector Machine (SVM)</h3>
+<ol>
+    <li>Vektor fitur data latih (640 sampel) dinormalisasi menggunakan teknik <i>StandardScaler</i> (\( z = \frac{x - \mu}{\sigma} \)) agar setiap fitur memiliki skala rentang nilai yang seragam.</li>
+    <li>Dilakukan pencarian parameter optimal (*Hyperparameter Tuning*) menggunakan metode <i>Grid Search</i> dengan validasi silang <i>5-Fold Cross Validation</i> untuk menguji kombinasi:
+        <ul>
+            <li>Fungsi Kernel: Linier dan <i>Radial Basis Function</i> (RBF).</li>
+            <li>Parameter Regularisasi (\(C\)): [0.1, 1.0, 10.0, 100.0].</li>
+            <li>Parameter Koefisien Kernel (\(\gamma\)): ['scale', 'auto', 0.01, 0.1, 1.0].</li>
+        </ul>
+    </li>
+    <li>Strategi multikelas diatur menggunakan skema <i>One-vs-Rest</i> (OvR) untuk mengklasifikasikan 4 kelas target.</li>
+</ol>
+
+<h3>3.7.2 Pelatihan Model Linear Discriminant Analysis (LDA)</h3>
+<ol>
+    <li>Menghitung vektor rata-rata fitur \(\boldsymbol{\mu}_c\) untuk masing-masing dari 4 kelas kematangan dan rata-rata global \(\boldsymbol{\mu}\).</li>
+    <li>Menghitung matriks hamburan dalam kelas (\(\mathbf{S}_W\)) dan matriks hamburan antarkelas (\(\mathbf{S}_B\)).</li>
+    <li>Menghitung nilai eigen (\(\lambda\)) dan vektor eigen (\(\mathbf{w}\)) dari matriks invers \(\mathbf{S}_W^{-1} \mathbf{S}_B\).</li>
+    <li>Memilih \( C - 1 = 3 \) vektor diskriminan linier utama untuk memproyeksikan vektor fitur ke dalam sub-ruang diskriminan.</li>
+    <li>Membangun fungsi klasifikasi berdasarkan probabilitas posterior jarak Mahalanobis atau fungsi diskriminan linier untuk memprediksi label kelas terung belanda.</li>
+</ol>
+
+<h2>3.8 Perancangan Sistem Berbasis Android</h2>
+<p>Aplikasi Android dibangun untuk memberikan kemudahan bagi petani dan pengguna umum dalam melakukan deteksi kematangan secara langsung. Arsitektur sistem aplikasi dirancang modular dengan komponen-komponen utama sebagai berikut:</p>
+<ol>
+    <li><b>Antarmuka Pengguna (UI Layer):</b> Terdiri dari halaman beranda, halaman panduan penggunaan, tampilan kamera interaktif (*live camera viewfinder*), tombol ambil gambar / impor galeri, tombol pemilihan algoritma (SVM / LDA), dan panel tampilan hasil deteksi.</li>
+    <li><b>Modul Manajemen Kamera (Camera Layer):</b> Menggunakan *Android CameraX API* untuk menangkap citra dengan fokus otomatis dan rasio aspek yang sesuai.</li>
+    <li><b>Modul Pengolahan Citra & Ekstraksi Fitur (Image Processing Engine):</b> Mengimplementasikan fungsi *resizing* bitmap (150x150 dan 200x200), konversi RGB ke HSV, serta kalkulasi vektor fitur statistik HSV.</li>
+    <li><b>Modul Inferensi Klasifikasi (Machine Learning Engine):</b> Mengeksekusi model klasifikasi SVM dan LDA yang telah diekspor untuk menghasilkan probabilitas dan label kelas kematangan terung belanda (Mentah, Mengkal, Matang, atau Busuk) secara luring (*offline*).</li>
+</ol>
+
+<h2>3.9 Metode Pengujian dan Evaluasi Kinerja</h2>
+<p>Pengujian pada penelitian ini dibagi menjadi dua aspek utama, yaitu pengujian performa algoritma klasifikasi dan pengujian fungsionalitas sistem Android.</p>
+
+<h3>3.9.1 Matriks Skenario Pengujian Algoritma</h3>
+<p>Untuk mengevaluasi kinerja klasifikasi secara komparatif dan komprehensif, dibentuk 4 (empat) kombinasi skenario eksperimen pengujian sebagaimana dijabarkan pada Tabel 3.3.</p>
+
+<p class="caption-table">Tabel 3.3 Matriks Skenario Eksperimen Pengujian Model</p>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 15%;">Kode Skenario</th>
+            <th style="width: 25%;">Metode Klasifikasi</th>
+            <th style="width: 25%;">Resolusi Citra Input</th>
+            <th style="width: 35%;">Parameter yang Dievaluasi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="text-center"><b>SK-01</b></td>
+            <td>Support Vector Machine (SVM)</td>
+            <td class="text-center">150 x 150 piksel</td>
+            <td rowspan="4">
+                1. <i>Confusion Matrix</i><br>
+                2. Akurasi (*Accuracy*)<br>
+                3. Presisi (*Precision*)<br>
+                4. Perolehan (*Recall*)<br>
+                5. <i>F1-Score</i><br>
+                6. Waktu Komputasi / Inferensi (*Execution Time*)
+            </td>
+        </tr>
+        <tr>
+            <td class="text-center"><b>SK-02</b></td>
+            <td>Support Vector Machine (SVM)</td>
+            <td class="text-center">200 x 200 piksel</td>
+        </tr>
+        <tr>
+            <td class="text-center"><b>SK-03</b></td>
+            <td>Linear Discriminant Analysis (LDA)</td>
+            <td class="text-center">150 x 150 piksel</td>
+        </tr>
+        <tr>
+            <td class="text-center"><b>SK-04</b></td>
+            <td>Linear Discriminant Analysis (LDA)</td>
+            <td class="text-center">200 x 200 piksel</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3.9.2 Pengujian Fungsionalitas Aplikasi Android (*Black Box Testing*)</h3>
+<p>Pengujian perangkat lunak Android dilakukan menggunakan metode <i>Black Box Testing</i> untuk menguji seluruh fungsionalitas antarmuka dan alur program tanpa melihat struktur kode internal. Pengujian mencakup kelancaran akses izin kamera, proses tangkap gambar, tombol pemrosesan, akurasi penampilan hasil diagnosis, serta kestabilan aplikasi pada berbagai perangkat smartphone Android dengan spesifikasi berbeda.</p>
+
+</body>
+</html>
